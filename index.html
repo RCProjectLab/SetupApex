@@ -1,0 +1,824 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a1018"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"><title>Apex Setup • RC 4WD Touring</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{--bg:#0a1018;--fg:#edf4fb;--sub:#afc0d2;--blue:#56edc8;--line:#253448;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body,h1,h2,h3,p,figure{margin:0}body{padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom))}main,header,nav>div{max-width:930px;margin:auto;padding:0 18px}
+button,input,textarea,select{font:inherit;color:inherit}button{border:none;background:none;cursor:pointer;text-align:left;padding:0;touch-action:manipulation;transition:background .15s,transform .15s}button:active{transform:scale(.977)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #56edc8;outline-offset:1px}button:disabled{opacity:.42;cursor:default}svg{display:block;flex-shrink:0}header,.row,.top,.brand,nav>div,.cta,.pick,.round,.inline,.tag{display:flex;align-items:center}header,.row{justify-content:space-between;gap:8px}header{height:68px}.brand{font-weight:1000;font-size:22px;letter-spacing:-1.35px;transform:skew(-10deg);line-height:1}.brand b{color:var(--blue);font-weight:1000;margin-left:4px}.brand svg{margin-right:7px}.round{width:43px;height:43px;justify-content:center;border-radius:14px;background:#131e2c;border:1px solid var(--line)}
+.hero{display:block;position:relative;width:100%;isolation:isolate;overflow:hidden;border-radius:21px;background:linear-gradient(112deg,#0a1732 5%,#162d59 95%);color:white;padding:19px;height:137px;box-shadow:0 5px 12px #11234d12}.hero>svg{position:absolute;height:106%;width:auto;top:-3%;right:-10%;z-index:-1}.hero .tag{font-size:10px;color:#56edc8;letter-spacing:1.75px;gap:7px}.hero strong{display:block;font-size:clamp(22px,6.35vw,31px);letter-spacing:-1px;font-weight:800;line-height:1.1;margin:7px 0 15px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero .inline{font-size:12px;color:#eff4ff;font-weight:600;gap:7px}.hero .inline svg{color:#c3d6ff}.tag{font-weight:800;font-size:11px;letter-spacing:1.35px;text-transform:uppercase;gap:6px;color:var(--blue)}
+h1,h2,h3{letter-spacing:-.7px;line-height:1.18}h1{font-size:27px;margin:6px 0 15px}h2{font-size:21px}h3{font-size:18px}p{color:var(--sub);font-size:15px;line-height:1.5}small,.small{font-size:13px;font-weight:450;color:var(--sub);line-height:1.4}.intro{margin:23px 0 14px;font-size:23px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile,.box,.pick,.input,.choice,details{background:#131e2c;border:1px solid var(--line);border-radius:17px;box-shadow:0 2px 4px #0e264505}.tile{padding:13px 13px 14px;display:flex;flex-direction:column;align-items:stretch}.tile .row{color:var(--blue);margin-bottom:10px}.tile .row svg+svg{color:#afc0d2}.tile strong{font-size:clamp(15px,4.2vw,18px);letter-spacing:-.45px;line-height:1.15}.tile small{margin-top:5px;font-size:clamp(11.5px,3.2vw,13.4px)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101a28;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px #243a640a;border-top:1px solid var(--line);z-index:5}nav button{flex:1;display:grid;justify-items:center;gap:4px;color:#afc0d2;font-size:12px;font-weight:600;padding:11px 0;position:relative}nav button.active{color:var(--blue)}nav .active:before{content:'';position:absolute;top:-1px;width:50px;height:3px;border-radius:2px;background:var(--blue)}
+.box,details{padding:17px;margin:12px 0}.box h2,.box h3,.box p,.box .tag,details p{margin-bottom:9px}.box>:last-child,details>:last-child{margin-bottom:0}.box b,details b{color:var(--fg)}.cta,.choice,.pick{justify-content:center;font-size:15px;font-weight:650;min-height:48px;gap:8px}.cta{width:100%;background:var(--blue);color:white;border-radius:14px;padding:12px;margin:12px 0}.cta.alt{background:#233348;color:#56edc8}.pick{width:100%;padding:12px 14px;justify-content:space-between;font-size:14px;font-weight:600;border-radius:13px;min-height:51px;margin:8px 0}.pick svg{color:var(--blue)}.top,.inline{gap:10px}.top .round{margin-right:3px}.sect{font-size:17px;margin:21px 0 10px;display:block;font-weight:750;letter-spacing:-.35px}.choices{display:flex;gap:7px;flex-wrap:wrap}.choice{padding:9px 11px;text-align:center;border-radius:12px;flex:1 0 auto;font-size:14px;min-height:45px}.on,.choice.on{background:#56edc8;border-color:#56edc8;color:white}.note{border-radius:14px;background:#233348;padding:13px;margin:12px 0;font-size:14px;color:#edf4fb}.note strong{display:block;margin-bottom:3px}.warn{background:#382b24;color:#ffac72}.input{display:block;width:100%;padding:12px;min-height:48px;border-radius:12px;margin:7px 0 12px;box-shadow:none}label{display:block;margin:10px 0;font-size:14px;font-weight:600}label input[type=checkbox]{width:21px;height:21px;margin:6px 10px 6px 0;accent-color:var(--blue);vertical-align:middle}textarea{resize:vertical;min-height:80px}figure{background:var(--bg);border-radius:14px;padding:8px 6px;margin:14px 0}figure svg{width:100%;max-width:380px;margin:auto}figcaption{text-align:center;color:var(--sub);font-size:12px}.result{border-top:4px solid var(--blue)}.result h2{font-size:23px}.result p:first-of-type{color:var(--fg);font-size:16px}summary{cursor:pointer;font-size:15px;font-weight:700}details[open] summary{margin-bottom:12px}.step{margin:3px 0 17px}.road{background:#edf4fb;border-radius:16px;padding:7px;margin:10px 0}.road svg{width:100%;height:90px}.marked{border-color:var(--blue);background:#233348}.sticky{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));padding:1px 0;background:var(--bg)}#delta{text-transform:none}.muted{color:var(--sub)}.danger{color:#ff8585}.record{overflow-wrap:anywhere;white-space:pre-wrap}.pill{font-size:12px;color:#56edc8;background:#233348;padding:5px 9px;border-radius:9px;font-weight:650}#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--fg);color:white;z-index:10;padding:10px 16px;border-radius:15px;font-size:14px;width:max-content;max-width:90%}#toast:empty{display:none}.empty{text-align:center;padding:35px 20px}.empty svg{margin:0 auto 15px;color:var(--blue)}.empty h2{margin-bottom:10px}hr{border:0;border-top:1px solid var(--line);margin:14px 0}form{margin:0}
+@media(min-width:550px){.hero>svg{right:1%;height:145%;top:-22%}.hero{height:165px;padding:26px}.hero strong{font-size:35px}.hero .inline{font-size:15px}.tile{padding:18px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.inner{max-width:620px;margin:auto}.tile small{font-size:13px}.intro{font-size:26px}.tile .row{margin-bottom:15px}header{height:78px}}
+@media(min-width:825px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero>svg{right:7%;height:174%;top:-37%}.hero{height:184px;padding-left:34px}.hero strong{font-size:40px}.tile{padding:19px 16px}.tile strong{font-size:18px}.tile small{font-size:13px}.hero:after{content:'';position:absolute;right:0;top:0;width:58%;height:100%;background:repeating-linear-gradient(124deg,transparent 0 16px,#7faaff1a 16px 17px);z-index:-2}}
+@media(max-width:365px){main,header{padding:0 12px}.hero>svg{right:-16%;height:97%;top:0}.hero{padding:14px;height:122px}.grid{gap:8px}.tile{padding:11px 9px}.intro{font-size:21px}.hero .inline{font-size:11px}.brand{font-size:20px}.tile strong{font-size:14.5px}}
+@media(hover:hover){.pick:hover,.tile:hover,.choice:not(.on):hover,.round:hover{border-color:#56edc8;background:#182637}}
+
+.quick{padding:0;overflow:hidden;margin:10px 0}.quick:first-child{border:1.5px solid #56edc8;box-shadow:0 3px 12px #164eef12}.quick summary{display:flex;align-items:flex-start;gap:11px;padding:15px 13px;list-style:none}.quick summary::-webkit-details-marker{display:none}.quick[open] summary{margin:0}.quick summary svg{color:#afc0d2;margin:auto 0 auto auto}.quick[open] summary svg{transform:rotate(90deg)}.rank{display:grid;place-items:center;flex:none;width:29px;height:29px;background:#233348;color:#56edc8;border-radius:10px;font-size:15px;font-weight:800}.quick:first-child .rank{background:#56edc8;color:white}.advice{display:grid;gap:5px}.advice b{font-size:17px;line-height:1.22;letter-spacing:-.3px}.advice span{font-size:14px;line-height:1.38;color:#edf4fb;font-weight:450}.expanded{padding:14px 0 0}.quick .expanded{margin:0 15px 15px;border-top:1px solid var(--line)}.expanded h3{margin:14px 0 5px;font-size:16px}.expanded .cta{margin-bottom:0}button.pill{min-height:40px;padding:0 13px;font-size:14px}.ranking{margin-top:15px}
+.branch>h3{margin:8px 15px;color:var(--blue);font-size:16px}.advice strong{color:var(--blue)}.advice span+span{border-top:1px solid var(--line);padding-top:6px}.branch+.branch{border-top:3px solid var(--bg);padding-top:8px}.advice .aim{font-weight:650;font-size:13px;color:#56edc8}.advice .aim+span{border-top:0;padding:0}
+.more{background:transparent;padding:0;border:0;box-shadow:none}.more>summary{background:#253448;color:#56edc8;border-radius:13px;padding:14px 12px}.more>summary .pill{float:right;padding:0 9px;background:#131e2c;line-height:22px}.quick .advice{min-width:0;overflow-wrap:anywhere}.quick[open] summary svg{transform:rotate(90deg)}
+.expanded .ref{margin:12px 0;font-size:12px;line-height:1.45}
+.sheetHead{display:flex;align-items:center;gap:9px;color:#edf4fb;font-size:13px;font-weight:650;margin-bottom:9px}.sheetHead>span{display:inline-block;font-size:11px;letter-spacing:1px;color:#fff;background:#233348;padding:4px 8px;border-radius:6px}.quick.sheetCard,.quick.sheetCard:first-child{box-shadow:0 2px 6px #0f244808;border:1px solid #253448}.sheetCard .rank.pink,.sheetKey .pink{background:#efb6d6;color:#571436}.sheetCard .rank.grey,.sheetKey .grey{background:#dce1e6;color:#203046}.quick.sheetCard summary{padding:13px 12px}.sheetCard .advice b{font-size:16px}.sheetCard .advice span{font-size:13.6px}.sheetCard.unavailable .advice span{color:#ffac72}.sheetCard .tag{margin-bottom:10px;font-size:10px;letter-spacing:.8px}.sheetKey{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#afc0d2;margin:15px 0}.sheetKey span{display:flex;align-items:center;gap:6px}.sheetKey i{display:inline-block;width:15px;height:12px;border-radius:3px}.bands>summary{color:#edf4fb;background:#fff;border:1px solid #253448}.bands>summary .pill{background:#233348}.bandHint{display:block;color:#afc0d2;margin:3px 0 0 17px;font-size:12px;font-weight:500}.compact .advice span{display:none}.bands>summary,.supplements>summary{font-size:14px}.supplements>summary{margin-top:18px}.sheetCard .expanded h3{margin-top:14px}.sheetCard .expanded p{margin-bottom:9px}
+.sheetCard.compact .advice span{display:none}.fromSheet .sheetCard.compact summary{align-items:center;padding:11px 12px}.fromSheet .sheetCard.compact .advice b{margin:0}.supplements{margin-bottom:12px}.sheetCard .rank.unclear{background:#131e2c;border:1px dashed #61708a;color:#afc0d2}
+html{font:15px/1.45 system-ui;color-scheme:dark}main,header,nav>div{max-width:920px;padding-inline:16px}
+.brand{font-size:23px;font-weight:950;letter-spacing:-1px}.tag,small{font:bold 11px monospace;letter-spacing:1.4px}
+.hero{background:radial-gradient(ellipse at 60% 25%,#214451,transparent 65%),#121d2b;border:1px solid #253448;border-radius:17px}
+.tile,.box,.pick,.choice,details,.quick,.quick:first-child{border-radius:17px;box-shadow:none}
+.round,input,select,textarea,.input{background:#233348;color:white;border-color:#304055}
+.cta,.on,.choice.on,.quick:first-child .rank{color:#08231e}.cta.alt{background:#233348;color:#56edc8}
+nav{background:#101a28;border-color:#2b3a4b}nav button{color:#98aabd;font-size:12px}
+h1{font-size:27px;letter-spacing:-1px}h2{font-size:18px}.sheetHead>span{color:#56edc8}
+.bands>summary,.more>summary{background:#182637;color:#edf4fb}.more>summary .pill{color:#56edc8;background:#233348}
+.quick .advice b{color:#edf4fb}.quick .advice span{color:#afc0d2}.sheetCard.unavailable .advice span{color:#ffac72}
+.expanded,.branch,figure,.road{background:#101a28}.quick.sheetCard{box-shadow:none}.sheetCard .rank.unclear{color:#afc0d2}
+.tile small{font:13px/1.35 system-ui;color:#afc0d2;letter-spacing:0}.tile .row{margin-bottom:7px}</style></head><body><header></header><main></main><nav aria-label="Hauptnavigation"></nav><div id="toast" role="status"></div><template id="car"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 164" aria-hidden="true">
+<defs>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#020819"/><stop offset=".48" stop-color="#263c5a"/><stop offset=".49" stop-color="#182a42"/><stop offset="1" stop-color="#030718"/></linearGradient>
+<linearGradient id="body"><stop stop-color="#56edc8"/><stop offset=".08" stop-color="#12b99e"/><stop offset=".15" stop-color="#56edc8"/><stop offset=".26" stop-color="#effaff"/><stop offset=".77" stop-color="#d8e6ff"/><stop offset=".92" stop-color="#12b99e"/><stop offset="1" stop-color="#075553"/></linearGradient>
+<pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V0H14" fill="none" stroke="#587bc5" opacity=".27"/></pattern>
+<g id="half">
+<path fill="#12b99e" d="M0 -111H41L47 -99 48 -66 43 -46 43 47 49 67 49 92 Q44 109 0 112Z"/>
+<path fill="#097" opacity=".2" d="M0 -111H41L47 -99 36 -53 24 -41Z"/>
+<path fill="#075553" d="M46 -91L38 -80 45 -68 30 -50 39 -39 31 16 44 28 36 57 48 83 42 100 19 96 24 68 20 -74Z"/>
+<path fill="#ffac72" d="M48 -81L36 -60 41 -65 41 -26 45 -49 45 45 36 50 42 26 34 31 39 -59Z"/>
+<path fill="#eaf4ff" d="M48 -94L30 -68 34 -45 38 -50 39 -71ZM46 59L26 48 14 71 30 88 39 85 33 67Z"/>
+<path fill="url(#glass)" stroke="#6684c8" d="M33 -38L39 -51 40 31 33 16Z"/>
+<path fill="#030b23" d="M32 -5L41 -9V-3L32 2ZM39 22L49 26Q57 33 49 32L39 26Z"/>
+<path fill="#b9ddff" d="M40 23L50 27 52 31 41 27Z"/>
+<path fill="#101933" stroke="#56edc8" d="M47 80L40 86 22 91 19 99 40 96Z"/>
+<path fill="#f1ffff" d="M43 86L38 92 22 96 23 93Z"/>
+<path fill="#ffac72" d="M48 91L43 101 19 106 18 103 41 98ZM29 62L13 75 13 83 16 75Z"/>
+<path stroke="#075553" fill="none" stroke-width="1.5" d="M37 50L26 59 20 85 14 92"/>
+<circle cx="21" cy="69" r="2" fill="#141827" stroke="white" stroke-width=".6"/><path fill="#ff544c" d="M43 -93L17 -94 22 -89 46 -88Z"/>
+</g></defs>
+<path d="M150 -15H242L112 177H20Z" fill="#12b99e"/><path d="M247 -15H252L122 177H117Z" fill="#ffac72"/>
+<path d="M120 0H270V164H0Z" fill="url(#grid)"/>
+<g transform="translate(149 82) rotate(51) scale(.93)" style="filter:drop-shadow(6px 6px 5px #02061b99)">
+<path d="M-40 -111H40L47 -99 49 -65 45 -43 45 48 50 66 50 93 Q45 115 0 115 Q-45 115 -50 93L-50 66 -45 48 -45 -43 -49 -65 -47 -99Z" fill="url(#body)" stroke="#040a2a" stroke-width="2"/>
+<use href="#half"/><use href="#half" transform="scale(-1 1)"/>
+<path fill="url(#body)" d="M-27 -82H27L35 -51 31 10 39 46 28 55 10 89H-10L-28 55 -39 46 -31 10 -35 -51Z"/>
+<path fill="url(#glass)" stroke="#011441" stroke-width="2" d="M-31 -71Q0 -79 31 -71L28 -37Q0 -40 -28 -37ZM-30 12Q0 6 30 12L37 44Q0 58 -37 44Z"/>
+<path fill="#ffac72" d="M-31 13Q0 7 31 13L32 19Q0 13 -32 19Z"/>
+<path fill="#12b99e" d="M-29 -35L4 -35 -29 -14ZM29 10L0 8 29 -15ZM-26 52L-8 64 -6 92H-13ZM26 52L4 66 6 92H13Z"/>
+<path fill="#060f27" d="M-18 97H18L13 108H-13Z"/>
+<path fill="#ffac72" d="M-32 106Q0 115 32 106Q0 120 -32 106Z"/>
+<g transform="rotate(-90 0 -12)"><text x="0" y="-2" font-family="Arial,sans-serif" font-size="29" font-weight="1000" font-style="italic" text-anchor="middle" fill="#061837">04</text></g>
+<path stroke="#11192f" stroke-width="5" d="M-22 -80V-105M22 -80V-105"/>
+<path fill="#080d20" stroke="#6781aa" d="M-50 -113Q0 -107 50 -113V-98Q0 -94 -50 -98Z"/>
+<path stroke="#ffac72" stroke-width="2" d="M-50 -115V-95M50 -115V-95M-49 -110Q0 -106 49 -110"/>
+</g></svg>
+</template><script>
+// Apex Setup • Fahrzustand und messbarer Befund sind getrennt.
+const issues = [
+ ['under','Untersteuern','Front schiebt nach außen'],
+ ['over','Übersteuern','Heck rutscht stetig'],
+ ['snap','Snap Oversteer','Heck bricht plötzlich aus'],
+ ['roll','Traction Roll','Hebt ab oder kippt'],
+ ['slow','Lenkung zu träge','Reagiert zu spät'],
+ ['sharp','Lenkung zu direkt','Reagiert zu aggressiv'],
+ ['speed','Kurvenspeed','Mehr Tempo in der Kurve'],
+ ['drive','Zu wenig Vortrieb','Verliert Zeit am Ausgang'],
+ ['brake','Bremsunruhe','Versetzt beim Bremsen'],
+ ['bump','Springen & Hoppeln','Unruhig auf Wellen'],
+ ['line','Geradeauslauf','Zieht oder pendelt'],
+ ['grip','Zu wenig Grip','Rutscht über alle Räder']
+];
+const phases=['Einlenken','Kurvenmitte','Ausgang','Wechsel','Gerade'];
+const loads=['Bremsen','Gas lupfen','Rollen','Teillast','Beschleunigen'];
+const loadHints=['Aktiv auf der Bremse','Direkt beim Gaswegnehmen','Ohne Gas, Lastwechsel vorbei','Gleichmäßiges Stützgas','Beim Aufbau von Antriebskraft'];
+const tune={
+ bumpsteer:['Spurverlauf korrigieren','Servo mittig fixieren. Bei Fahrhöhe und 2 mm Einfederung die Spur beider Vorderräder messen. Nur bei Abweichung vom Soll den Spurstangen-Kugelkopf laut Bauplan um eine Shim-Stufe anpassen. Standspur zurückstellen und erneut messen.','Ändert die Spurstange beim Einfedern den Radwinkel, lenkt das Auto bei Bremsnick oder Wanken ohne zusätzlichen Servobefehl. Die korrekte Shim-Richtung hängt von den Anlenkpunkten ab.','Der Spurverlauf nähert sich dem Soll. Das Auto bleibt beim Einfedern auf Linie.','Nur nach Messung ändern. Manche Chassis nutzen absichtlichen Bump Steer. Bei unbekanntem Soll die Baukastenposition herstellen.','bumpsteer','Geometrie'],
+ // Titel, Handlung, Physik, Beobachtung, Grenze, Skizze, Rubrik
+ front:['Stabi vorn weicher','Eine Stufe dünner aus derselben Serie. Hebellänge beibehalten, links und rechts ohne Vorspannung montieren.','Weniger Wanksteifigkeit vorn verschiebt einen Teil der elastischen Radlastverlagerung nach hinten. Bei lastempfindlichen Reifen kann die Front so insgesamt mehr Seitenkraft aufbauen.','Bei gleicher Geschwindigkeit brauchst du im Bogen weniger Lenkwinkel. Das Heck bleibt ruhig.','Mehr Wanken, eventuell langsameres Ansprechen. Bei Kippneigung oder fehlendem Federweg abbrechen.','barF','Balance'],
+ rear:['Stabi hinten weicher','Hinten eine Stufe dünner aus derselben Serie. Beide Hebel gleich lang und ohne Vorspannung einstellen.','Die Hinterachse übernimmt weniger der elastischen seitlichen Radlastverlagerung. Gleichmäßiger belastete Hinterreifen können bei Lastempfindlichkeit zusammen mehr Seitenkraft übertragen.','Das Heck hält den Radius ohne Gegenlenken. Am Ausgang bleibt der Vortrieb erhalten.','Mehr Wankwinkel und eventuell weniger Rotation. Bei Anschlag oder Abheben stoppen.','barR','Balance'],
+ springF:['Feder vorn weicher','Beide Vorderfedern eine Rate weicher wählen. Fahrhöhe wiederherstellen und Ausfederweg nachmessen.','Bei gleichem Hebelverhältnis sinken Rad- und Wankrate vorn. Die Vorderachse kann bei gleichmäßiger Kurvenfahrt relativ zur Hinterachse Grip gewinnen.','Weniger Schieben im langen Bogen bei gleichem Tempo.','Auch beim Bremsen taucht die Front stärker ein. Nur mit Federwegreserve.','springF','Balance'],
+ springR:['Feder hinten weicher','Beide Hinterfedern eine Rate weicher wählen. Fahrhöhe wiederherstellen und Ausfederweg nachmessen.','Die geringere Wankrate hinten entlastet den inneren Hinterreifen weniger stark. Das kann in einem gleichmäßigen Bogen die Haftungsreserve hinten erhöhen.','Späterer, sanfterer Übergang ins Rutschen.','Mehr Einfedern unter Last. Bei Aufsetzen zurückbauen.','springR','Balance'],
+ toeF:['Nachspur vorn erhöhen','Beide Vorderräder mit der Vorderkante je 0,25° weiter nach außen stellen. Beispiel je Rad 0,5° → 0,75° Nachspur. Servo zentrieren und messen.','Die Räder beginnen mit unterschiedlichen Schräglaufwinkeln. Kleine Nachspur kann das erste Eindrehen beschleunigen. Die Wirkung hängt von Reifen und Lenkgeometrie ab.','Der erste Lenkimpuls kommt früher, ohne mehr Lenkwinkel zu verlangen.','Mehr Reifenschlupf auf der Geraden. Nur bei geringer Ausgangsnachspur und innerhalb der Chassisvorgabe.','out','Geometrie'],
+ calm:['Nachspur vorn verringern','Je Rad maximal 0,25° Richtung parallel stellen. Beispiel 0,5° → 0,25° Nachspur. Nicht über null hinaus.','Kleinere gegensinnige Radwinkel reduzieren den Schlupf bei Geradeausfahrt. Die erste Lenkreaktion kann ruhiger werden.','Weniger Korrekturen um die Mittellage.','Weniger spontane Reaktion. Nur mit vorhandener Nachspur.','parallel','Geometrie'],
+ toeR:['Vorspur hinten erhöhen','Beide Hinterräder mit der Vorderkante je 0,25° weiter nach innen stellen, falls einstellbar. Beispiel je Rad 2° → 2,25°. Sturz nachmessen.','Das belastete äußere Hinterrad zeigt stärker zur Kurveninnenseite. Seine Seitenkraft hinter dem Schwerpunkt kann die Gierbewegung stärker dämpfen.','Das Heck fängt sich früher, ohne dass die Front weit schiebt.','Mehr Reibung und weniger Rotation. Nur bei geringer Vorspur und innerhalb der Chassisvorgabe.','in','Geometrie'],
+ camF:['Sturz vorn negativer','Obere Reifenkanten beidseitig um 0,25° weiter nach innen neigen. Danach Spur prüfen.','Bei positivem Sturz des belasteten Außenrads im Bogen trägt vor allem die Außenschulter. Etwas mehr negativer Standsturz kann die Lauffläche unter Last besser ausrichten.','Gleichmäßigeres Tragbild und höheres Tempo im selben Radius.','Nur bei bestätigtem Abrollen über die Außenschulter. Zu viel Sturz kostet Bremsgrip.','camF','Geometrie'],
+ camR:['Sturz hinten negativer','Obere Kanten der Hinterräder je 0,25° nach innen neigen. Spur nachmessen.','Wird das äußere Hinterrad unter Seitenlast oben nach außen geneigt, kann mehr negativer Standsturz seine Aufstandsfläche unter Last verbessern.','Außenschulter wird weniger überlastet, Heck rutscht später.','Bei bereits innen betonter Abnutzung oder schlechterer Traktion zurückbauen.','camR','Geometrie'],
+ low:['Fahrhöhe absenken','Beide Achsen um 0,2 mm absenken. Höhendifferenz vorn zu hinten erhalten. Mit Akku nach Chassisvorgabe messen, Ausfederweg und Reglement prüfen.','Ein tieferer Schwerpunkt verkleinert das Kippmoment bei gleicher Querbeschleunigung. Die Wirkung eines kleinen Schritts ist begrenzt. Auch die Achsgeometrie ändert sich.','Innenräder bleiben bei derselben Linie länger unten, das Chassis bleibt frei.','Nur mit sicherer Bodenfreiheit. Bei Schleifspuren, weniger Federweg als nötig oder Mindesthöhe sofort zurück.','low','Fahrhöhe'],
+ high:['Bodenfreiheit erhöhen','Beide Achsen zunächst 0,2 mm höher stellen, Höhendifferenz erhalten. Mit frischer Markierung am Unterboden nachprüfen.','Bodenkontakt leitet Kräfte am Reifen vorbei direkt ins Chassis. Die Radlast und damit die verfügbare Seitenführung können abrupt einbrechen.','Keine frischen Kontaktspuren am selben Streckenpunkt. Danach das ursprüngliche Symptom neu bewerten.','Ein höherer Schwerpunkt erhöht die Kippneigung. Gilt für Chassiskontakt, nicht für einen internen Dämpferanschlag.','high','Fahrhöhe'],
+ stop:['Federweg wiederherstellen','Feder ausbauen und den betroffenen Radträger langsam durch den Arbeitsweg führen. Dämpferlänge, Kolbenweg und Anschläge mit Bauplan vergleichen. Abweichung korrigieren.','Am mechanischen Anschlag steigt die Radsteifigkeit sprunghaft. Eine Stabiänderung behebt den fehlenden Weg nicht zuverlässig.','Der nutzbare Federweg entspricht links und rechts dem Bauplan. Der abrupte Haftungsverlust bleibt aus.','Keine Anschläge blind entfernen. Stimmt der Aufbau, nutzbaren Weg unter Fahrbelastung prüfen.','travel','Fahrhöhe'],
+ droop:['Ausfederweg korrigieren','An der betroffenen Achse beidseitig auf den Sollwert zurückstellen. Tatsächlichen Weg von Fahrhöhe bis zum Abheben messen.','Erreicht das entlastete Rad zu früh den Ausfederanschlag, kann es einer Senke nicht folgen. Fehlender Bodenkontakt kostet Seitenführung und Vortrieb.','Rad folgt der Senke, ohne dass das Chassis nachschwingt.','Nur bei gemessen zu wenig Weg. Anzeige einer Droop-Lehre kann invers zum realen Weg laufen.','travel','Fahrhöhe'],
+ shock:['Dämpfung erhöhen','Bei wiederholtem Nachschwingen beide Dämpfer der betroffenen Achse mit einer kleinen Stufe zäherem Öl befüllen, etwa 5–10 % mehr cSt. Kolben und Rebound gleich lassen.','Die Dämpfung baut Bewegungsenergie ab. Mehr Dämpfung kann freie Schwingungen nach einer einzelnen Welle schneller abklingen lassen.','Nur noch eine kurze Rückkehr zur Ruhelage.','Zähes Öl kann auf mehreren kurzen Wellen Grip kosten. Vorher Luft, Reibung und Lecks ausschließen.','damp','Dämpfung'],
+ light:['Dämpfung verringern','Bei bestätigtem Aufstauen im Federweg 5–10 % weniger cSt an der betroffenen Achse testen. Kolben und Rebound unverändert.','Ist die Zugdämpfung zu groß, federt das Rad zwischen kurzen Wellen nicht schnell genug aus. Dünneres Öl kann die Rückkehr erleichtern.','Der Federweg steht vor der nächsten Welle wieder zur Verfügung.','Auch die Druckdämpfung sinkt. Bei Nachschwingen oder Durchschlagen zurückbauen.','damp','Dämpfung'],
+ steer:['Lenkanstieg abflachen','Senderkurve um die Mitte flacher stellen. Beispiel bei 25 % Lenkeingabe zunächst 22 % statt 25 % Ausgabe. Endpunkte beibehalten.','Weniger Radwinkel pro Handbewegung reduziert die Geschwindigkeit des Seitenkraftaufbaus bei gleichem Lenkimpuls.','Ruhigerer erster Impuls, gleicher maximaler Einschlag.','Expo-Vorzeichen variieren. Die Kurve am Sender ansehen. Verändert die Bedienung, nicht das Haftlimit.','curve','Sender'],
+ direct:['Lenkfilter reduzieren','Eine aktive Lenkverzögerung am Sender eine Stufe reduzieren. Wenn nur die Mitte abgeflacht ist, diese etwas linearer stellen. Nur eine Funktion ändern.','Ein Zeitfilter verzögert den Radwinkel. Eine flache Kennlinie erzeugt bei kleiner Handbewegung weniger Ausschlag.','Räder reagieren früher auf denselben Impuls.','Auf Pendeln achten. Hilft nur, wenn der Sender die Reaktion tatsächlich begrenzt.','direct','Sender'],
+ drag:['Drag Brake reduzieren','Automatische Neutralbremse am Regler eine Stufe reduzieren, etwa 5 % → 3 %, sofern möglich. Neutralpunkt vorher kalibrieren.','Beim Lupfen bewirkt die Neutralbremse zusätzliche Verzögerung. Dadurch sinkt die Hinterachslast und die Reifen müssen gleichzeitig Längs- und Seitenkräfte übertragen.','Beim Loslassen bleibt das Heck stabiler. Einlenkpunkt neu prüfen.','Längerer Rollweg. Nur bei aktiver Neutralbremse und erlaubter Regleränderung.','coast','Regler'],
+ brake:['Bremskraft sanfter aufbauen','Bremskurve im ersten Bereich flacher einstellen. Maximalbremse vorerst erhalten. Zuerst auf freier Geraden testen.','Ein geringerer Bremsimpuls verlangt weniger Längskraft am Reifen. Die Hinterachse wird weniger abrupt entlastet.','Kein plötzliches Versetzen beim Bremsbeginn, Bremsweg reicht noch aus.','Bremspunkt eventuell vorverlegen. Bei einseitigem Ziehen erst Mechanik und Reifen prüfen.','curve','Sender'],
+ throttle:['Gasannahme abflachen','Bei 30 % Gasweg probeweise 25 % Ausgabe statt 30 % wählen, Vollgas erhalten. Nur eine Kennlinie ändern.','Ein kleinerer Drehmomentsprung begrenzt Längsschlupf. Am Haftlimit bleibt mehr Reserve für Seitenkräfte.','Früher nutzbares Gas ohne Ausbrechen oder Aufweiten der Linie. Ausgangszeit vergleichen.','Keine zusätzliche Haftung bei identischem Raddrehmoment. Zu flach kostet Beschleunigung.','curve','Sender'],
+ diff:['Öldifferenzial hinten prüfen','Bei bestätigtem Durchdrehen nur des inneren Hinterrads zuerst Füllung und Lecks prüfen. Bei intaktem, befüllbarem Kegeldiff eine Viskositätsstufe höher testen.','Zäheres Öl hemmt die Drehzahldifferenz. Dadurch kann das belastete Rad mehr Antriebsmoment übernehmen.','Weniger Aufheulen und mehr Vortrieb auf derselben Linie.','Nur bei Bodenkontakt des Innenrads. Mehr Sperrwirkung kann unter Gas das Heck lösen. Kein Tipp gegen Übersteuern. Gilt nicht für Spool oder Kugeldiff.','diff','Antrieb']
+};
+
+const checks={
+ reserve:['Federwegreserve prüfen','Am fahrfertigen Auto Kontaktspuren, Restweg beim Einfedern und Abheben des Innenrads prüfen. Stabi und Federn vorerst beibehalten.','Weniger Wanksteifigkeit kann den Wankwinkel erhöhen. Bei fehlender Reserve kann der Anschlag den erwarteten Gripgewinn zunichtemachen.','Erst mit freiem Federweg und ohne Kippneigung im Profil die Reserve bestätigen. Andernfalls Kontakt oder Abheben gezielt diagnostizieren.'],
+ conflict:['Befunde einzeln bestätigen','Die gewählten Beobachtungen lassen sich nicht für denselben Zeitpunkt vereinbaren. Filme die Kurve und trenne den ersten Auslöser von der Reaktion danach.','Die richtige Stellrichtung hängt davon ab, welche Achse zuerst ihre Haftreserve verliert oder welche Bewegung zuerst einsetzt.','Wähle nur den ersten klar erkennbaren Befund und die dazugehörige Phase.'],
+ spin:['Schlupf auf allen Rädern prüfen','Bei gleicher Ausfahrt langsamer ans Gas gehen. Markierte Räder filmen und mit der Fahrgeschwindigkeit vergleichen.','Drehen alle Räder schneller als die Fahrgeschwindigkeit erlaubt, limitiert die übertragbare Längskraft. Eine andere Wankbalance allein schafft kaum mehr Gesamthaftung.','Wenn der Schlupf mit sanfterem Gas sinkt und der Vortrieb steigt, eine flachere Gaskurve testen. Andernfalls Reifen und Antrieb prüfen.'],
+ base:['Basis kontrollieren','Am fahrfertigen Auto Reifenverklebung, gleiche Durchmesser, freie Radaufhängung, Tweak und Schleifspuren prüfen. Erst dann denselben Bogen links und rechts vergleichen.','Asymmetrie oder Kontakt kann die Radlasten schlagartig ändern und eine falsche Balance vortäuschen.','Fehler beseitigen und erneut fahren. Bleibt das Symptom, den passenden Befund auswählen.'],
+ defect:['Mechanischen Fehler beheben','Die festgestellte Abweichung zuerst beheben. Reifenflanke und Klebung, Radlager, Antrieb, Karosseriefreiheit, Servo und freie Querlenker einzeln gegen die intakte Seite prüfen.','Ein klemmendes oder schleifendes Teil verändert Kräfte direkt am Rad. Eine symmetrische Setupänderung kaschiert den Defekt höchstens.','Beide Seiten arbeiten gleich frei, Reifen sind intakt. Erst dann erneut testen.'],
+ tweak:['Tweak isolieren','Fahrfertig auf ebener Platte prüfen. Reifendurchmesser und Fahrhöhe vergleichen. Stabis aushängen und die Achsen mittig anheben. Hebt je Achse ein Rad früher ab, Tweak nach Chassisanleitung korrigieren.','Ungleiche diagonale Radlasten verändern die Haftreserve in Links- und Rechtskurven.','Räder jeder Achse heben paarweise ab. Stabis vorspannungsfrei verbinden und erneut messen.'],
+ curb:['Curb als Auslöser prüfen','Dieselbe Kurve bei gleichem Tempo knapp neben der Kante fahren. Reifenflanke, Karosserie und Unterboden auf Kontakt prüfen.','Eine Stufe kann das Auto über einen Stoß oder ein einhakendes Rad kippen. Das unterscheidet sich vom Abheben auf glattem Belag.','Bleibt es ohne Curb stabil, Linie ändern. Bei frischen Bodenspuren gezielt die Bodenfreiheit prüfen.'],
+ tire:['Reifensatz vergleichen','Einen bekannten, intakten und regelkonformen Satz mit gleicher Vorbereitung und Temperatur fahren. Reifenalter, Laufzeit und Verklebung vergleichen.','Sinkt die Haftung an allen vier Rädern, verteilt ein Stabi die vorhandene Reserve nur anders. Die Reifen bestimmen die übertragbaren Kräfte direkt.','Bei gleicher Linie steigt die reproduzierbare Kurvengeschwindigkeit. Bleibt alles gleich, Streckengrip und Temperatur vergleichen.'],
+ grip:['Haftgrenze bestimmen','Im konstanten Bogen mit neutraler Last schrittweise schneller werden. Beobachten, ob Front, Heck oder beide Achsen zuerst rutschen.','Für den Radius r wächst die nötige Querbeschleunigung mit v²/r. Ohne Kenntnis der limitierenden Achse ist die Richtung einer Balanceänderung offen.','Schiebt die Front zuerst, vorn ansetzen. Dreht das Heck zuerst, hinten ansetzen. Bei vier gleitenden Rädern Reifen vergleichen.'],
+ power:['Gas und Radius trennen','Gleiche Einfahrt, am Scheitel das Gas einmal später und progressiv aufziehen. Lenkwinkel und Sektorzeit vergleichen.','Beschleunigen entlastet die Vorderachse. Zugkraft und Seitenkraft teilen sich zudem die Haftreserve der angetriebenen Räder.','Nur unter Zug auffällig bedeutet zuerst Gaskurve oder Antrieb prüfen. Bleibt es beim Rollen, die betroffene Achse eingrenzen.'],
+ lift:['Lastwechsel isolieren','Im selben Bogen einmal sanft statt schlagartig vom Gas gehen. Regler-Neutralpunkt und aktive Drag Brake prüfen.','Verzögerung verlagert Radlast nach vorn. Ein plötzliches Giermoment beim Lupfen kann auch ohne Fehler in der stationären Balance entstehen.','Verschwindet der Effekt, die Verzögerung beim Lupfen reduzieren. Bleibt er beim Rollen, den stabilen Bogen getrennt testen.'],
+ trail:['Bremsen und Lenken trennen','Bei gleicher Eingangsgeschwindigkeit die Bremse vor dem Einlenken vollständig lösen. Erst auf der Geraden prüfen, ob der Wagen gerade verzögert.','Die kombinierte Beanspruchung durch Brems- und Seitenkraft kann die verfügbare Haftung überschreiten.','Nur beim parallelen Bremsen und Einlenken auffällig bedeutet Bremsaufbau prüfen. Bei Zug zu einer Seite zuerst Tweak und Antrieb kontrollieren.'],
+ snap:['Abriss in Zeitlupe eingrenzen','Die betroffene Kurve filmen. Zuerst auf Radabheben, Anschlag, Bodenkontakt, Reifenkontakt zur Karo und zeitgleichen Gaswechsel achten.','Ein abrupter Wechsel der Radlast oder Antriebskraft kann die Seitenführung schlagartig reduzieren. Das Symptom allein zeigt nicht, welche Achsrate passt.','Das Ereignis unmittelbar vor dem Dreher eingrenzen. Ohne Beleg keine härtere Hinterfeder einsetzen.'],
+ roll:['Erstes Abheben beobachten','Kurve von vorn in Zeitlupe prüfen. Kante, Bodenkontakt, eingehakte Reifenflanke und allmähliches Abheben unterscheiden. Fahrhöhe mit Reglement abgleichen.','Ein Stoß und ein stetig wachsendes Kippmoment brauchen unterschiedliche Gegenmaßnahmen.','Bei wenig Bodenfreiheit nicht absenken. Falls keine Reserve besteht, Schwerpunkt durch tiefer platzierte vorhandene Gewichte senken, sofern zulässig.'],
+ slow:['Servo und Radwinkel vergleichen','Im Stand mit belasteten Rädern vorsichtig kleine Lenkimpulse geben. Sender-Monitor, Servohorn und Radbewegung vergleichen. Lenkspiel und Servosaver prüfen.','Verzögerung zwischen Sender und Rad ist von verzögertem Seitenkraftaufbau trotz sofortigem Radwinkel zu unterscheiden.','Reagiert das Rad sofort, im Bogen auf Schieben oder verzögertes Eindrehen achten. Bei mechanischer Verzögerung erst die Ursache beseitigen.'],
+ straight:['Nullstellung prüfen','Lenkung mehrfach von links und rechts zentrieren. Geradeaus auf ebener Fläche in beiden Richtungen rollen. Radwinkel, Reifen, Lager und Antriebsfreilauf vergleichen.','Einseitiger Rollwiderstand oder ein wandernder Neutralpunkt erzeugt ein Giermoment auch ohne Lenkbefehl.','Zieht das Auto immer zur selben Fahrzeugseite, die Asymmetrie beheben. Nicht mit mehr Vorspur verdecken.'],
+ wave:['Federbewegung aufnehmen','Eine einzelne Welle und eine kurze Wellenfolge in Zeitlupe vergleichen. Auf Nachschwingen, fehlendes Ausfedern und Chassiskontakt achten.','Zu wenig und zu viel Dämpfung können beide zu Kontaktverlust führen. Die Bewegung nach der Welle trennt die Fälle.','Erst bei sichtbarem Nachschwingen oder Aufstauen die Dämpfung gezielt ändern.'],
+ motor:['Antrieb eingrenzen','Auf freier Geraden Beschleunigung, Drehzahl und Raddrehung vergleichen. Akku unter Last, Übersetzung, Freigängigkeit und Riemen oder Kardan prüfen.','Fehlendes Antriebsmoment und durchdrehende Räder erfordern entgegengesetzte Maßnahmen.','Steigt die Drehzahl ohne passenden Vortrieb, Antriebsschlupf von Reifenschlupf unterscheiden.'],
+ switch:['Richtungswechsel isolieren','Schikane einmal mit ruhigem und einmal mit schnellem Lenkwechsel fahren. Video auf verzögertes Nachschwingen, Anschlag und Gegenpendeln prüfen.','Im Wechsel bestimmen Dämpfung und das zeitliche Zusammenspiel der Lasten das Verhalten mit. Die stationäre Wankbalance reicht zur Diagnose nicht aus.','Bei Nachschwingen die betroffene Achse bestimmen. Ohne Nachschwingen erst Lenkimpuls und Einzelkurve vergleichen.']
+};
+// Vier Varianten mit unverändertem Standsturz. Die Anlenkpunkte bestimmen die wirksame Länge.
+for (const rear of [false,true])for(const longer of [true,false]){
+ const where=rear?'hinten':'vorn',dir=longer?'länger':'kürzer',code=(longer?'long':'short')+(rear?'R':'F');
+ tune[code]=['Oberer Querlenker '+where+' '+dir,
+ 'An der '+(rear?'Hinter':'Vorder')+'achse beidseitig die nächst'+(longer?'längere':'kürzere')+' vorgesehene Anlenkung wählen. Den statischen Sturz wieder auf den Ausgangswert setzen. Nachlauf und Spur nachmessen.',
+ (longer?'Bei vergleichbaren Anlenkwinkeln nimmt der negative Sturz beim Einfedern oft weniger zu. Steht das belastete Rad bisher zu stark auf der Innenkante, kann mehr Lauffläche tragen.':'Bei vergleichbaren Anlenkwinkeln nimmt der negative Sturz beim Einfedern oft stärker zu. Das kann das Wanken ausgleichen, wenn das äußere Rad sonst über die Außenschulter abrollt.')+' Auch das Rollzentrum kann sich verschieben.',
+ 'Sturz bei Fahrhöhe und 2 mm Einfederung vorher und nachher vergleichen. '+(longer?'Weniger':'Mehr')+' negativer Sturzgewinn erwartet. '+(rear?'Am Ausgang sollen Heck und Vortrieb stabil bleiben.':'Im selben Radius soll das Auto ohne zusätzliche Korrekturen mehr Tempo halten.'),
+ 'Nur mit alternativer Aufnahme oder passendem Oberlenker. Bloßes Drehen an der Sturzstange verändert vor allem den Standsturz. Die Wirkung hängt von der Geometrie ab.',code,'Geometrie'];
+}
+tune.edge=['Klebekante vorn','Wenn der Vorderreifen auf griffigem Belag einhakt, beide äußeren Vorderreifenflanken gleichmäßig mit einer schmalen Kante aus geeignetem Reifenkleber versehen. Lauffläche frei lassen. Nur wenn das Reglement es erlaubt.',
+ 'Die versteifte Schulter gibt weniger nach. Der Übergang auf die griffige Flanke kann schwächer ausfallen. Dadurch nimmt die Spitze der Seitenkraft vorn ab.',
+ 'Der Wagen hakt beim selben Einlenkimpuls weniger ein. Auf ausreichende Lenkung am Scheitel achten.',
+ 'Dauerhafte Reifenänderung. Möglichst mit einem zweiten zugelassenen Satz vergleichen. Herstellerangaben beachten und vollständig aushärten lassen. Bei Curb-Kontakt zuerst die Linie ändern.','edge','Reifen'];
+tune.firm=['Federn vorn härter','Bei starkem Wanken auf glatter Strecke beide Vorderfedern eine Rate härter testen. Fahrhöhe zurückstellen und Ausfederweg kontrollieren.',
+ 'Mehr Wanksteifigkeit vorn verkleinert den Wankwinkel und verlagert einen größeren Anteil der elastischen Radlastverlagerung nach vorn. Das kann die Front beruhigen, erhöht aber auch die Entlastung des inneren Vorderrads.',
+ 'Weniger Wanken und späteres Abheben in derselben Kurve. Bei früherem Radabheben oder Schieben zurückbauen.',
+ 'Weniger Wanken garantiert keine höhere Kippgrenze. Federn senken den Schwerpunkt nicht. Auf Bodenwellen kann Grip verloren gehen. Härtere Hinterfedern können das Heck lösen.','firm','Balance'];
+const brief={
+ front:'Wenn die Front auch im gleichmäßigen Bogen schiebt, vorn eine Stufe dünner.',
+ rear:'Hinten eine Stufe dünner, wenn das Heck gleichmäßig wegrutscht.',
+ springF:'Vorn eine Rate weicher, Fahrhöhe wiederherstellen. Nur mit Federwegreserve.',
+ springR:'Hinten eine Rate weicher, Fahrhöhe wiederherstellen. Nur mit Federwegreserve.',
+ toeF:'Bei trägem ersten Impuls und wenig Nachspur je Rad 0,25° weiter nach außen.',
+ toeR:'Bei wenig Vorspur je Hinterrad 0,25° weiter nach innen. Herstellerbereich beachten.',
+ calm:'Bei vorhandener Nachspur je Rad bis zu 0,25° Richtung parallel.',
+ camF:'Nur wenn die Front über die Außenschulter abrollt. Oben je 0,25° nach innen.',
+ camR:'Nur wenn das Heck über die Außenschulter abrollt. Oben je 0,25° nach innen.',
+ low:'Bei genügend Bodenfreiheit beide Achsen 0,2 mm tiefer. Mindesthöhe einhalten.',
+ high:'Nur bei Bodenkontakt beide Achsen 0,2 mm höher testen.',
+ droop:'Bei Kontaktverlust in Senken den realen Ausfederweg auf Soll bringen.',
+ shock:'Bei mehrfachem Nachschwingen nach einer Welle 5–10 % mehr cSt testen.',
+ light:'Bei fehlender Rückkehr zwischen Wellen 5–10 % weniger cSt testen.',
+ steer:'Weniger Lenkausschlag um die Mitte, Endpunkte erhalten. Etwa 22 % bei 25 % Eingabe.',
+ direct:'Aktive Lenkverzögerung eine Stufe reduzieren. Ohne Filter Servoreaktion prüfen.',
+ brake:'Bei hartem Bremsimpuls die Bremskurve am Sender anfangs flacher stellen.',
+ drag:'Bei aktiver Neutralbremse eine Stufe reduzieren. Sonst überspringen. Längeren Rollweg einplanen.',
+ throttle:'Wenn es nur beim Gasstoß passiert, etwa 25 % Ausgabe bei 30 % Gas testen.',
+ diff:'Nur bei durchdrehendem inneren Hinterrad mit Bodenkontakt. Öldiff auf Lecks prüfen.',
+ bumpsteer:'Bei Lenkimpulsen durch Einfedern die Spuränderung mit dem Bauplan vergleichen.',
+ slow:'Servohorn und Radbewegung bei kleinen Lenkimpulsen auf Spiel oder Verzögerung prüfen.',
+ straight:'Von beiden Seiten zentrieren. Geradeaus rollen und Radwiderstände vergleichen.',
+ tweak:'Bei einseitigem Ziehen diagonale Radlasten und Stabi-Vorspannung prüfen.',
+ tire:'Mit gleich vorbereiteten, intakten Reifen und gleicher Temperatur gegenprüfen.',
+ motor:'Wenn kein Rad durchdreht, Freilauf, Akku unter Last und Übersetzung prüfen.',
+ snap:'Bei abruptem Abriss zuerst Reifen, Freigängigkeit und Radkontakt prüfen.',
+ lift:'Zum Vergleich einmal sanfter vom Gas gehen und den Neutralpunkt prüfen.',
+ trail:'Bei gleichem Eingangstempo die Bremse vor dem Einlenken lösen.',
+ power:'Gas später und gleichmäßiger öffnen. Bleibt die Linie enger, zuerst die Gasannahme prüfen.',
+ grip:'Im konstanten Bogen feststellen, welche Achse zuerst rutscht.',
+ reserve:'Bei fehlender Reserve zuerst Radkontakt und nutzbaren Federweg sichern.',
+ longF:'Lange Bögen, zu viel negativer Sturz unter Last. Eine Position länger, Standsturz beibehalten.',
+ shortF:'Rollt das äußere Vorderrad über die Außenschulter, eine Position kürzer testen. Standsturz halten.',
+ longR:'Wenn das belastete Hinterrad zu stark innen trägt, eine Position länger. Standsturz halten.',
+ shortR:'Wenn das Heck über die Außenschulter rutscht, eine Position kürzer. Standsturz halten.',
+ edge:'Wenn die Front einhakt, schmale Kante auf beide äußeren Vorderreifenflanken. Nur falls erlaubt, Lauffläche frei lassen.',
+ firm:'Nur bei starkem Wanken auf glatter Bahn. Vorn eine Rate härter, Fahrhöhe wiederherstellen.'
+};
+
+// Messrichtungen immer am Rad, nie an einer herstellerspezifischen Lehre.
+function option(id,title,short,how,why,test,risk,graphic,category){
+ brief[id]=short;
+ tune[id]=[title,how,why,test,risk,graphic,category];
+}
+option('rearInLess','Vorspur hinten verringern',
+ 'Nur wenn das Heck sehr stabil ist und das Auto unter Zug weit läuft. Je Rad 0,25° weniger Vorspur.',
+ 'Beide Hinterräder mit der Vorderkante etwas nach außen stellen, beispielsweise von 2,5° auf 2,25° Vorspur je Rad. Innerhalb der Herstellervorgabe bleiben. Keine Nachspur hinten einstellen.',
+ 'Weniger Vorspur schwächt die stabilisierende Wirkung des belasteten äußeren Hinterrads. Der Wagen kann leichter eindrehen und unter Zug enger bleiben.',
+ 'Die Linie öffnet sich später, die Hinterachse bleibt spurtreu. Ausgangszeit prüfen.',
+ 'Bei losem Heck, Snap Oversteer oder mangelndem Vortrieb auslassen. Nach dem Umbau Sturz und dynamische Spur kontrollieren.','lessIn','Geometrie');
+option('rearBase','Hintere Spur kontrollieren','Wenn die Hinterräder vorn auseinanderstehen, zuerst auf symmetrische Soll-Vorspur zurückstellen.',
+ 'Fahrfertig messen. Stehen die vorderen Kanten der Hinterräder weiter auseinander als die hinteren, liegt Nachspur vor. Statische Spur auf den Basiswert des Chassis zurückstellen. Auch beim Einfedern messen.',
+ 'Unbeabsichtigte hintere Nachspur kann das Giermoment verstärken. Eine starke Spuränderung beim Einfedern kann das Heck plötzlich instabil machen.',
+ 'Im genutzten Federweg entspricht der Verlauf der Herstellervorgabe. Beim Beschleunigen und Bremsen kein plötzlicher Versatz.',
+ 'Bei aktiver Hinterachslenkung den vorgesehenen Spurverlauf beachten. Keine pauschale Shim-Richtung.','rearBase','Geometrie');
+option('ackMore','Mehr Ackermann',
+ 'In engen Kehren bei zu wenig Innenwinkel. Eine Position mehr Differenz testen.',
+ 'Am Setup-Board den Winkel des Innenrads bei festem Außenwinkel vergleichen, etwa bei 15° außen. Eine Position mit größerem Innenwinkel wählen. Geradeausspur und Endpunkte wiederherstellen.',
+ 'Das Innenrad beschreibt den kleineren Radius. Bei kleinem Reifenschlupf braucht es mehr Einschlag. Mit wachsendem Lenkwinkel wird die Differenz wichtiger.',
+ 'Die Kehre gelingt mit weniger Nachlenken und ohne Rubbeln, die Ausgangsgeschwindigkeit bleibt erhalten.',
+ 'Bei hohem Schlupf ist die geometrische Idealstellung kein sicherer Zielwert. Bei Nervosität um die Mitte zuerst Spur und Sender prüfen.','ackPlus','Lenkgeometrie');
+option('ackLess','Weniger Ackermann',
+ 'Wenn das Innenrad bei viel Lenkwinkel überlenkt oder rubbelt, eine Position weniger Winkeldifferenz testen.',
+ 'Bei gleichem Außenwinkel, etwa 15°, die Position mit kleinerem Innenwinkel wählen. Beide Lenkrichtungen messen. Geradeausspur, Bump Steer und Endpunkte kontrollieren.',
+ 'Bei hoher Querlast führt das äußere Rad stärker. Ein zu großer Innenwinkel kann das entlastete Innenrad quer über den Belag schieben. Weniger Differenz kann den Bogen beruhigen.',
+ 'Weniger Rubbeln und gleichmäßigerer Kurvenspeed ohne größeren Radius.',
+ 'Bei kleinen Lenkausschlägen ist der Einfluss gering. Anzahl und Richtung der Shims sind chassisabhängig.','ackMinus','Lenkgeometrie');
+for(const axle of ['F','R']){
+ const f=axle==='F',where=f?'vorn':'hinten',end=f?'Vorderachse':'Hinterachse';
+ const common=' Beidseitig die kleinste vom Hersteller dokumentierte Stufe wählen. Fahrhöhe, Sturz, Spur und Sturzverlauf anschließend prüfen.';
+ option('rcLow'+axle,'Rollzentrum '+where+' tiefer',
+ f?'Bei Schieben im Bogen mit Wankreserve das Rollzentrum vorn eine Stufe senken.':'Wenn das Heck im gleichmäßigen Bogen rutscht und Wankreserve hat, hinten eine Stufe tiefer testen.',
+ 'Das geometrische Rollzentrum an der '+end+' absenken. Die Fahrhöhe unverändert lassen.'+common,
+ 'Bei vergleichbarer Geometrie sinkt der direkte geometrische Anteil der seitlichen Radlastverlagerung an dieser Achse. Der Wankhebel wächst. Das kann die Seitenführung verbessern, falls der Reifen unter Wankbewegung gut aufliegt.',
+ f?'Der Wagen hält den Radius mit weniger Lenkwinkel.':'Das Heck hält den Radius länger, ohne am Ausgang über die Front zu schieben.',
+ 'Nur bei freiem Federweg ohne Kippneigung. Welche Aufnahme das Rollzentrum senkt, hängt von der Achskonstruktion ab.','rcLow'+axle,'Rollzentrum');
+ option('rcHigh'+axle,'Rollzentrum '+where+' höher',
+ f?'Bei starkem Wanken auf griffiger Bahn vorn eine Stufe höher testen. Nur mit Frontgripreserve.':'Nur als Chassisversuch bei viel Grip und trägem Richtungswechsel. Die Wirkung unter Zug ist bauartabhängig.',
+ 'Das geometrische Rollzentrum an der '+end+' anheben. Fahrhöhe konstant halten.'+common,
+ 'Der Wankhebel wird lokal kleiner, der geometrische Anteil der Radlastverlagerung kann steigen. Dadurch kann die Achse weniger Seitenführung aufbauen. '+(f?'Das kann überschüssigen Frontbiss beruhigen.':'Das kann Rotation freigeben. Die Wirkung unter Zug ist nicht bei jedem Chassis gleich.'),
+ f?'Weniger Wankbewegung ohne früheres Abheben oder Schieben.':'Schnellerer Wechsel ohne Verlust an Seitenführung. Wirkung unter Gas separat vergleichen.',
+ 'Kann geometrisches Aufbocken verstärken. Bei Abheben, weniger Grip oder schlechterer Zeit zurückbauen. Keine allgemeine Zuordnung von Shim-Dicke und Rollzentrum.','rcHigh'+axle,'Rollzentrum');
+ const measure=' Als Ausfederweg zählt der zusätzliche Weg des Rads aus Fahrhöhe bis zum Ausfederanschlag relativ zum Chassis. Beide Seiten gleich einstellen. Die Lehrenzahl kann umgekehrt laufen.';
+ option('extend'+axle,'Mehr Ausfederweg '+where,
+ f?'Wenn die Front beim Beschleunigen oder in Senken zu früh am Ausfederanschlag hängt, 0,2 mm mehr Radweg testen.':'Wenn das Heck beim Bremsen, Lupfen oder in Senken zu früh am Ausfederanschlag hängt, 0,2 mm mehr Radweg testen.',
+ 'Bei unveränderter Fahrhöhe den nutzbaren Weg an der '+end+' zunächst um 0,2 mm vergrößern, sofern das Chassis es zulässt.'+measure,
+ 'Der zusätzliche Weg lässt das entlastete Rad der Fahrbahn länger folgen. Er wirkt erst, wenn der bisherige Anschlag erreicht würde. Er erzeugt keine zusätzliche statische Radlast.',
+ f?'Das innere Vorderrad bleibt länger in Kontakt und die Linie bleibt unter Gas stabil.':'Das innere Hinterrad bleibt länger in Kontakt und das Heck bricht beim Entlasten seltener ab.',
+ 'Antriebswellen und Gelenke auf Freigängigkeit prüfen. Bei mehr Aufschaukeln oder Kippneigung zurück. Kein Mittel gegen einen Druckanschlag.','extend'+axle,'Ausfederweg');
+ option('limit'+axle,'Weniger Ausfederweg '+where,
+ f?'Bei starkem Anheben der Front auf glatter Bahn 0,2 mm weniger realen Weg testen. Nur mit sicherem Radkontakt.':'Bei starkem Anheben des Hecks auf glatter Bahn 0,2 mm weniger realen Weg testen. Nur mit sicherem Radkontakt.',
+ 'Den nutzbaren Weg an der '+end+' um 0,2 mm verringern, Fahrhöhe konstant halten.'+measure,
+ 'Ein früherer Ausfederanschlag begrenzt die relative Bewegung von Rad und Chassis beim Nicken oder Wanken. Das kann den Übergang verkürzen, aber auch ein Rad früher entlasten.',
+ 'Das Auto setzt sich schneller, ohne dass ein Innenrad früher abhebt. Bei unverändertem Verhalten den Ausgangswert wiederherstellen.',
+ 'Bei Kontaktverlust, Senken oder unruhiger Strecke auslassen. Die Messrichtung der Lehre prüfen.','limit'+axle,'Ausfederweg');
+ option('oil'+axle,'Dämpferöl '+where+' bei Wellen',
+ (f?'Front':'Heck')+' schwingt nach → 5–10 % mehr cSt. Federt zwischen Wellen zu langsam aus → 5–10 % weniger.',
+ 'Beide Dämpfer der '+end+' gleich befüllen. Beispiel ausgehend von 400 cSt bei Nachschwingen 425 cSt, bei zu langsamer Rückkehr 375 cSt. Kolben, Rebound und Feder unverändert lassen.',
+ 'Das Öl beeinflusst die Kraft bei Kolbenbewegung. Höhere Viskosität erhöht bei gleichem Kolben in der Regel die Dämpfung in beiden Richtungen. Bei ruhendem Kolben trägt das Öl keine dauerhafte Wanklast.',
+ 'Nach einem Impuls klingt die Bewegung schnell ab. Vor der nächsten Welle steht der Federweg wieder zur Verfügung.',
+ 'Nur bei Nachschwingen oder Wellenfolgen. Kein pauschales Rezept gegen Über- oder Untersteuern. Erst Luft, klemmende Kolbenstangen und Lecks ausschließen. Bei ähnlicher Temperatur vergleichen. WT-Angaben verschiedener Hersteller sind nicht direkt vergleichbar.','oil'+axle,'Dämpferöl · Viskosität');
+}
+option('snapBottom','Durchschlagen hinten ausschließen',
+ 'Chassis schleift → beide Achsen 0,2 mm höher. Nur bei bestätigtem Druckanschlag hinten trotz korrektem Aufbau eine Federrate härter.',
+ 'Zuerst Fahrhöhe und Restweg hinten prüfen. Bei Bodenspuren die Fahrhöhe korrigieren. Bei internem Anschlag Dämpferlänge und Upstops nach Bauplan prüfen. Bleibt unter Last zu wenig Einfederweg, beide Hinterfedern eine Rate härter testen. Fahrhöhe wiederherstellen.',
+ 'Am Druckanschlag steigt die Radsteifigkeit abrupt. Eine härtere Feder kann vor diesem Punkt mehr Kraft aufnehmen. Greift der Anschlag gar nicht ein, kann zusätzliche Wanksteifigkeit hinten den Grip verringern und den Abriss verschärfen.',
+ 'Bei gleicher Linie bleibt Restweg, das Heck hält ohne abrupten Gegenlenkimpuls. Bodenkontakt und Federwechsel getrennt testen.',
+ 'Hebt das Heck beim Bremsen oder Lupfen ab, zuerst den Ausfederweg prüfen. Bei normalem Heckrutschen oder einem absichtlich gesetzten Upstop keine pauschal härtere Feder.','firmR','Federweg');
+option('responseFirm','Vorderfedern härter',
+ 'Räder lenken sofort, der Aufbau folgt weich und spät. Vorn eine Federrate härter testen.',
+ 'Auf glatter Bahn beide Vorderfedern eine Stufe härter wählen. Fahrhöhe wiederherstellen, Ausfederweg und Tweak nachmessen.',
+ 'Eine höhere Radfederrate reduziert den Wankwinkel und erhöht die Eigenfrequenz. Die erste Reaktion kann direkter werden. Unter dauerhafter Querlast kann die höhere Wanksteifigkeit vorn Grip kosten.',
+ 'Schnellerer erster Richtungswechsel ohne zusätzliches Schieben am Scheitel.',
+ 'Nicht bei bereits rutschender Front oder verzögerter Servobewegung. Bei mehr Untersteuern zurückbauen.','firm','Balance');
+option('responseSoft','Vorderfedern weicher',
+ 'Bei sehr harter Front, die auf Unebenheiten versetzt, eine Rate weicher testen. Nur mit Federwegreserve.',
+ 'Beide Vorderfedern eine Stufe weicher wählen. Fahrhöhe wiederherstellen, Ausfederweg nachmessen.',
+ 'Geringere Radfederrate kann die Aufbaureaktion mildern. Gleichzeitig kann die Front in der Kurvenmitte mehr Seitenführung gewinnen.',
+ 'Der erste Richtungswechsel wird ruhiger. Der Wagen hakt am Scheitel nicht stärker ein.',
+ 'Wenn zu viel Frontgrip statt einer harten Reaktion das Problem ist, kann dies die Lenkung verschärfen. Bei Kippneigung auslassen.','springF','Balance');
+option('heightBase','Fahrhöhe links und rechts',
+ 'Mit Akku auf ebener Platte nach Chassisvorgabe messen. Abweichungen je Achse und vom Basiswert zuerst korrigieren.',
+ 'Messzustand nach Bauanleitung wählen. Mehrmals einfedern, abrollen und an den vorgesehenen Messpunkten messen. Vorder- und Hinterachse auf ihre jeweiligen Sollwerte setzen. Tweak prüfen.',
+ 'Andere Fahrhöhen verändern die Ausgangsstellung der Querlenker und die Reserve bis zum Anschlag. Eine diagonale Verspannung kann Links- und Rechtskurven unterschiedlich machen.',
+ 'Die Höhe bleibt nach dem Einfedern reproduzierbar. Das Auto reagiert links und rechts gleich.',
+ 'Unterschiedliche Sollhöhe vorn und hinten beibehalten. Die Federvorspannung ändert bei einer linearen Feder nicht ihre Rate.','level','Fahrhöhe');
+
+
+
+// Die Prioritäten hier sind bedingte Einzeltests. Ohne Lastwechsel kein Ölwechsel im ruhigen Bogen.
+for(const side of ['F','R']){
+ const f=side==='F',where=f?'vorn':'hinten';
+ option('softOil'+side,'Dämpferöl '+where+' dünner',
+ 'Nur wenn die '+(f?'Front':'Hinterachse')+' beim Einfedern oder auf kurzen Wellen Grip verliert. 5–10 % weniger cSt testen.',
+ 'Beide Dämpfer '+where+' eine kleine Stufe dünner befüllen, zum Beispiel 400 → 375 cSt. Kolben, Feder und Rebound gleich lassen. Temperatur und Dämpferzustand vergleichen.',
+ 'Weniger viskoses Öl verringert bei gleicher Kolbengeschwindigkeit meist den Widerstand. Das Rad kann Unebenheiten schneller folgen. Bei ruhender Aufhängung wirkt die Öldämpfung praktisch nicht.',
+ 'Auf demselben Streckenabschnitt bleibt das Rad besser am Boden. Das Auto schwingt nach dem Impuls nicht nach.',
+ 'Bei gleichmäßigem Rutschen im ruhigen Bogen zuerst Reifen, Stabi und Federn prüfen. Bei mehr Nachschwingen zurückbauen. Das Zahlenbeispiel ist ein Testschritt.','softOil'+side,'Dämpferöl · Viskosität');
+}
+option('barFirm','Stabi vorn härter',
+ 'Wenn die Front beim Einlenken zu viel Seitenführung aufbaut und das Heck überholt, vorn eine Stufe härter testen.',
+ 'Vorn den nächsthärteren Stabi derselben Serie montieren, falls vorhanden. Gleiche Hebellängen, freie Bewegung und keine Vorspannung sicherstellen.',
+ 'Mehr Wanksteifigkeit vorn verschiebt die elastische Radlastverlagerung nach vorn. Die Front kann dadurch im Bogen weniger Grip entwickeln, während das Heck relativ mehr Reserve erhält. Die erste Reaktion kann trotzdem schneller werden.',
+ 'Weniger Gegenlenken beim Einlenken, weiterhin genug Lenkung am Scheitel und beim Beschleunigen.',
+ 'Bei bereits nervösem ersten Lenkimpuls oder schiebender Front auslassen. Keinen weiteren Parameter gleichzeitig ändern.','barFirm','Balance');
+option('rearTravelBrake','Ausfederweg hinten beim Bremsen',
+ 'Hebt sich das Heck auf glatter Bahn stark, hinten 0,2 mm weniger Weg testen. Bei frühem Kontaktverlust zuerst den Anschlag prüfen.',
+ 'Bei gleichmäßiger Fahrbahn und deutlich aufsteigendem Heck beide hinteren Ausfederwege um 0,2 mm am Rad begrenzen. Nur mit ausreichendem Restweg. Den Abstand von Fahrhöhe bis zum Ausfederanschlag messen.',
+ 'Ein früherer Anschlag begrenzt das Anheben des Hecks. Das kann das Auto beim Verzögern beruhigen. Er kann aber auf Wellen den Bodenkontakt verschlechtern.',
+ 'Beim Verzögern weniger Versatz. Die Hinterräder dürfen nicht früher abheben. Nach jeder Höhenänderung neu messen.',
+ 'Wenn das Rad bereits am Anschlag hängt, nicht weiter begrenzen. Bei fehlendem Weg zunächst den Sollwert wiederherstellen.','limitR','Ausfederweg');
+option('tyreBalance','Reifengrip hinten sichern',
+ 'Bei plötzlich verändertem Grip zuerst Klebung, Verschleiß und Verschmutzung hinten prüfen. Mit bekanntem Reifensatz vergleichen.',
+ 'Beide Hinterreifen auf Schäden an Flanke und Einlage kontrollieren. Bei freier Reifenwahl einen passenden Satz mit mehr Seitenführung hinten testen. Bei Einheitsreifen nur erlaubte Vorbereitung und den Zustand vergleichen.',
+ 'Die übertragbare Seitenkraft wird vom Reifen begrenzt. Ein beschädigter oder verschmutzter Reifen kann eine Balanceänderung vortäuschen.',
+ 'Bei gleicher Reifentemperatur und gleicher Linie lässt sich das Heck ohne zusätzliche Lenkbewegungen halten.',
+ 'Reglement beachten. Bei losen oder beschädigten Reifen nicht weiterfahren. Die Vorderreifen nicht als erste Maßnahme absichtlich verschlechtern.',null,'Reifen');
+function priorities(i,p,l,cfg){
+ const entry=p===0,mid=p===1,exit=p===2,change=p===3,line=p===4,turn=entry||change;
+ const brake=l===0,lift=l===1,power=l===4,off=brake||lift,high=cfg.grip==='Hoch';
+ const front=cfg.room?(cfg.fb?'front':'springF'):'reserve';
+ const rear=cfg.room?(cfg.rb?'rear':'springR'):'reserve';
+ const lead=brake?'brake':lift?'drag':power?'throttle':null;
+ const dynamic=turn||off||power;
+ const ride=cfg.room?'low':'heightBase';
+ let plan=[];
+ switch(i){
+ case 'under':
+  plan=brake?['trail','brake',front]:power?['throttle',front,'rcLowF']:turn?['toeF',front,'ackMore']:[front,'rcLowF','camF'];
+  plan.push(lift?'lift':null,'springF',turn?null:'ackMore',dynamic?'softOilF':null,power||change?'limitF':null,!brake?'rearInLess':null,!turn?'longF':null,'heightBase',off?'extendR':null);
+  break;
+ case 'over':
+  if(brake)plan=['brake','toeR','rearTravelBrake','trail'];
+  else if(lift)plan=['drag','calm','barFirm','rearTravelBrake'];
+  else if(power)plan=['throttle',rear,'toeR'];
+  else if(turn)plan=['calm','barFirm','toeR'];
+  else plan=[rear,'springR','toeR'];
+  plan.push('tyreBalance',rear,'springR',dynamic?'softOilR':null,'rearBase',!off?'rcLowR':null,!turn?'camR':null,power?'extendF':null,'heightBase');
+  break;
+ case 'snap':
+  plan=[lead,'tyreBalance','snapBottom','snap','rearBase','toeR',off?'rearTravelBrake':'extendR',dynamic?'softOilR':null,'bumpsteer',change?'steer':null,'heightBase'];
+  break;
+ case 'slow':
+  plan=['slow',turn?'toeF':'ackMore','responseFirm','direct',turn?'ackMore':'toeF',turn?'limitF':'equalTravel',ride,'bumpsteer'];break;
+ case 'sharp':
+  plan=['steer','calm','bumpsteer','ackLess','responseSoft',turn?'extendF':'equalTravel','heightBase'];break;
+ case 'speed':
+  plan=[brake?'trail':power&&!exit?'power':lift?'lift':null,...(exit&&(power||l===3)?['axisR','axisF']:['axisF','axisR']),change?'ackMore':'ackLess',off?null:'rearInLess',ride,'rcLowF',off?null:'rcLowR',power?'extendF':off?'equalTravel':change?'limitF':'extendF','calm'];
+  if(!cfg.room)plan.unshift('reserve');break;
+ case 'roll':{
+  const bite=high&&(turn||cfg.surface==='Teppich');
+  plan=[bite?'edge':ride,bite?ride:'edge','firm',turn?'steer':null,'rcHighF','longF',lead,off?'limitR':'limitF','calm',!turn?'ackLess':null];
+  if(cfg.grip==='Niedrig')plan.splice(1,2,'firm','edge');
+  break}
+ case 'drive':
+  plan=[line?'motor':power?'throttle':'tyreBalance',line?'tire':power?'diff':'tire',line?'straight':'toeR',line?null:'rcLowR','extendF','heightBase',power?'softOilR':null,'motor'];break;
+ case 'brake':
+  plan=line?['straight','tweak','brake']:['brake','toeR','rearTravelBrake','trail','tweak'];
+  plan.push('rearBase','heightBase','high','rearTravelBrake','bumpsteer','softOilR');break;
+ case 'bump':
+  plan=[brake?'high':null,power?'oilR':'oilF',power?'oilF':'oilR','high',off?'extendR':'extendF',off?'extendF':'extendR','bumpsteer','heightBase'];break;
+ case 'line':
+  plan=['straight','tweak',power?'motor':brake?'brake':'calm','rearBase','calm','heightBase','bumpsteer'];break;
+ case 'grip':
+  plan=['tire',lead,line?'straight':'grip','heightBase',line?'motor':null,'extendF','extendR',dynamic?'softOilF':null,dynamic?'softOilR':null];break;
+ }
+ if(!plan.some(k=>k&&/^(extend|limit|equalTravel|rearTravelBrake)/.test(k)))plan.push('equalTravel');
+ const requiresRoom=['front','springF','rear','springR','responseSoft','rcLowF','rcLowR'];
+ return [...new Set(plan.filter(k=>k&&(cfg.room||!requiresRoom.includes(k))))];
+}
+
+
+function situational(k,i,p,l){
+ if(k==='curb')return 'Bei Kontakt mit dem Curb zuerst eine Linie ohne Kantenkontakt vergleichen.';
+ if(k==='softOilR'&&i==='over')return 'Nur wenn das Heck während der Federbewegung versetzt. Bei zu langsamer Rückkehr 5–10 % weniger cSt testen.';
+ if(k==='springR'&&i==='over')return 'Wenn das Heck im Bogen oder unter Zug rutscht, hinten eine Rate weicher. Nur mit Reserve, Fahrhöhe wiederherstellen.';
+ if(k==='front'&&(p===0||p===3))return 'Wenn die Front beim Einlenken schiebt, eine Stufe dünner testen. Nur mit Wankreserve.';
+ if(k==='direct'&&i==='slow')return 'Nur bei aktiver Lenkverzögerung oder flacher Senderkurve. Reagieren die Räder sofort, überspringen.';
+ if(k==='responseFirm')return 'Nur bei sofortiger Radbewegung und deutlich nachlaufendem Aufbau. Härter kann Seitenführung vorn kosten.';
+ if(k==='responseSoft')return 'Nur wenn die harte Front auf Unebenheiten springt. Weicher kann den Frontgrip erhöhen und das Einhaken verstärken.';
+ if(k==='toeR'&&i==='drive')return 'Nur bei seitlichem Ausbrechen unter Gas und wenig Vorspur. Je Hinterrad 0,25° mehr Vorspur testen.';
+ if(k==='barFirm'&&(l===0||l===1))return 'Wenn die Front nach dem Entlasten stark einhakt, vorn eine Stufe härter. Bei nervösem Erstimpuls auslassen.';
+ if(k==='equalTravel')return 'Bei frühem Radabheben oder asymmetrischem Verhalten die realen Ausfederwege links und rechts am Sollwert prüfen.';
+
+ if(k==='heightBase'&&l===0)return 'Beim Bremsen zuerst die Fahrhöhe vorn und die Reserve bis zum Bodenkontakt prüfen. Beide Achsen auf Basishöhe bringen.';
+ if(k==='heightBase'&&l===4)return 'Unter Zug hinten auf Bodenkontakt prüfen. Bei abgesacktem Heck mit Akku die hintere Sollhöhe wiederherstellen.';
+ if(k==='heightBase'&&i==='snap')return 'Bei frischen Schleifspuren Fahrhöhe mit Akku prüfen. Zu niedrige Achse auf Sollhöhe zurückstellen.';
+ if(k==='rearInLess'&&l!==4)return 'Nur bei sehr stabilem Heck und zu wenig Rotation hinten je Rad 0,25° weniger Vorspur testen. Nicht bis zur Nachspur gehen.';
+ if(k==='extendF'&&l!==4)return 'Wenn das innere Vorderrad am Ausfederanschlag den Kontakt verliert, vorn 0,2 mm mehr Weg testen.';
+ if(k==='extendR'&&l!==0&&l!==1)return 'Verliert das innere Hinterrad am Ausfederanschlag Kontakt, hinten 0,2 mm mehr Weg testen.';
+ if((k==='limitF'||k==='limitR')&&i==='roll')return 'Nur bei überschüssigem Weg auf glatter Bahn 0,2 mm weniger testen. Bei frühem Radabheben auslassen.';
+ if(k==='limitF'&&l!==4)return 'Nur bei übermäßiger Bewegung im Wechsel auf glatter Bahn vorn 0,2 mm weniger Weg testen. Nicht bei Radabheben.';
+ if(k==='snapBottom'&&(l===0||l===1))return 'Nur wenn das äußere Hinterrad wirklich durchschlägt, eine Rate härter testen. Bei Entlastung hinten nicht härter gehen.';
+ if(k==='low'&&i!=='roll')return 'Auf glatter Bahn mit Höhenreserve beide Achsen 0,2 mm tiefer testen. Mindesthöhe und freien Federweg prüfen.';
+ if(k==='toeF'&&p!==0&&p!==3)return 'Nur wenn der erste Lenkimpuls fehlt und die Front danach hält. Bei geringer Nachspur vorn je Rad 0,25° mehr nach außen.';
+ if(k==='calm'&&i==='speed')return 'Bei viel Nachspur und unnötigem Reifenschlupf vorn je Rad bis 0,25° Richtung parallel testen.';
+ if(k==='rcLowF'&&i==='speed')return 'Nur bei limitierender Vorderachse mit Wankreserve. Rollzentrum vorn eine Stufe tiefer testen.';
+ if(k==='rcLowR'&&i==='drive')return 'Wenn das Heck unter Zug seitlich rutscht, hinten eine Stufe tiefer testen. Nur mit Wankreserve.';
+ return brief[k];
+}
+
+option('equalTravel','Ausfederweg abgleichen',
+ 'Wenn das Auto bei Lastwechseln einseitig zieht, den Weg links und rechts je Achse vergleichen. Nur Abweichungen korrigieren.',
+ 'Mit eingestellter Fahrhöhe an jedem Rad den Weg zum Ausfederanschlag messen. Pro Achse die Seiten auf den gleichen Sollwert laut Basis-Setup bringen. Die Werte vorn und hinten dürfen verschieden sein.',
+ 'Erreicht ein Rad den Anschlag vor seinem Gegenüber, kann eine asymmetrische Kraft am Chassis entstehen. Im Stand oder bei gleichförmiger Fahrt ohne Anschlag ist ein anderer Begrenzungswert meist wirkungslos.',
+ 'Das Auto bleibt beim Wechsel zwischen Gas und Bremse in der Spur. Fahrhöhe und Tweak erneut messen.',
+ 'Bei dauerhaftem Ziehen auf ebener Strecke zuerst Neutralpunkt, Reifen und Rollwiderstand kontrollieren.','travel','Ausfederweg');
+
+
+
+// + = rosa, - = grau, 0 = keine Nummer. Der Betrag ist die Priorität.
+// Vorn 14 Spalten (Begrenzer bis Diff), hinten 12 (Begrenzer bis Abrisskante).
+// Einlenken E, Scheitel M, Ausgang X, Bremsen B. 0 ohne Last, 1 unter Last.
+const sheet={
+ underE0:[-5,6,4,-5,5,-3,-1,-1,-3,-3,-4,-5,5,-6,  -3,6,5,2,1,3,3,3,4,-4,3,-3],
+ underE1:[-2,6,3,-5,8,-2,-1,-3,-4,3,4,-5,5,-6,  -7,-5,5,2,1,1,3,3,4,4,-3,-3],
+ underM0:[-5,6,4,-5,8,-3,-1,-1,-3,-5,-4,5,-5,6,  -7,6,5,2,1,3,3,5,4,-4,5,-3],
+ underM1:[-2,6,3,-5,8,-2,-1,-3,-4,-5,-4,-5,5,-6,  -8,-5,5,2,1,1,3,5,4,4,-3,-3],
+ underX1:[-2,6,3,-5,7,-2,-1,-3,-4,-3,-4,-5,5,-6,  -8,-5,5,2,1,1,4,2,3,4,-3,-3],
+ underB: [-6,6,4,-5,7,-4,2,-4,4,5,4,-3,3,-4,  -3,-4,5,2,1,1,3,3,3,0,0,-3],
+ overE0: [-5,-6,-4,-5,-5,3,1,1,3,3,4,5,-5,6,  3,6,-5,-2,-1,-3,-3,-3,-4,4,-3,3],
+ overE1: [-2,-6,-3,-5,-8,2,1,3,-4,-3,-4,5,-5,6,  7,5,-5,-2,-1,-1,-3,-3,-4,-4,3,3],
+ overM0: [-5,-6,-4,-5,-8,3,1,1,3,5,4,-5,5,-6,  7,6,-5,-2,-1,-3,-3,-5,-4,4,-5,3],
+ overM1: [-2,-6,-3,-5,-8,2,1,3,4,5,4,5,-5,6,  8,5,-5,-2,-1,-1,-3,-5,-4,-4,3,3],
+ overX1: [-2,-6,-3,-5,-7,2,1,3,4,3,4,5,-5,6,  8,5,-5,-2,-1,-1,-4,-2,-3,-4,3,3],
+ overB:  [-6,-6,-4,-5,-7,4,-2,4,-4,-5,-4,3,-3,4,  3,4,-5,-2,-1,-1,-3,-3,-3,0,0,3],
+ rollE0: [8,-2,-1,0,-2,1,1,2,3,4,4,4,-5,6,  6,1,-2,-1,-1,3,-4,-5,-2,2,-3,0],
+ rollE1: [6,-8,-2,-1,0,2,1,1,-3,-4,-5,4,-4,5,  5,6,-1,-2,-1,1,-2,-3,-4,-2,2,3],
+ rollM0: [6,-8,-2,-1,-2,1,1,2,5,5,4,4,-5,5,  6,1,-2,-1,-1,-2,-5,-5,-5,-5,3,0],
+ rollX1: [8,-2,-1,0,-2,1,1,3,4,5,4,4,-5,6,  6,1,-2,-1,-1,-2,-3,-4,-2,-2,3,0],
+ rollB:  [8,-2,-1,0,-2,1,1,2,3,4,4,4,-5,6,  6,1,-2,-1,-1,3,-4,-5,-2,2,-3,0],
+ line:   [7,-5,3,-7,-4,7,5,3,-8,4,8,-8,-8,8,  0,5,6,7,7,3,-8,-4,-8,6,-6,2],
+ slow:   [-6,4,4,5,1,2,4,-2,1,4,0,0,0,0,  0,-4,2,3,4,4,3,4,0,0,-4,0]
+};
+const sheetColumns=['Einfederwegbegrenzer','Sturz','Nachlauf','Bodenfreiheit','Spur','Rollzentrum','Stabilisator','Reifen','Federn','Dämpfung','Dämpferposition','Freilaufwelle','Starrachse','Differenzial','Ausfederwegbegrenzer','Sturz','Bodenfreiheit','Rollzentrum','Stabilisator','Reifen','Federn','Dämpfung','Dämpferposition','Differenzial','Starrachse','Abrisskante'];
+function matchSheet(id,phase,load){
+ if(id==='line'||id==='slow')return id;
+ if(!['under','over','roll'].includes(id))return '';
+ if(load===0)return id+'B';
+ if(phase===3||phase===4)return '';
+ const name=id+['E','M','X'][phase]+(load>=3?'1':'0');
+ return sheet[name]?name:'';
+}
+function rowTitle(id){
+ if(id==='slow')return 'Ansprechen auf Lenkbefehle';
+ if(id==='line')return 'Geradeauslauf';
+ if(id.endsWith('B'))return 'Bremsen';
+ return ({E:'Kurveneingang',M:'Scheitelpunkt',X:'Kurvenausgang'})[id.slice(-2,-1)]+' · '+(id.endsWith('1')?'unter Last':'ohne Last')
+}
+const linked={6:['front','barFirm'],18:['rear',null],5:['rcLowF','rcHighF'],17:['rcLowR','rcHighR'],8:['springF','responseFirm'],20:['springR',null],9:['softOilF',null],21:['softOilR',null],4:['calm','toeF'],14:['extendR','limitR']};
+function sheetTest(col,n){
+ const up=n>0,ax=col<14?'vorn':'hinten',linkedKey=linked[col]?.[up?1:0];
+ const base=sheetColumns[col]+' '+ax;
+ const step=up?'höher':'tiefer';
+ const side=col<14?'Vorderachse':'Hinterachse';
+ const text=(title,how,reason,limit)=>({title,how,reason,limit,linkedKey});
+ switch(col){
+ case 6:case 18:
+  return text('Stabi '+ax+' '+(up?'härter':'weicher'),'Eine Stufe '+(up?'härter':'weicher')+' aus derselben Serie. Hebellänge beibehalten, ohne Vorspannung montieren.',
+   up?'Mehr Wanksteifigkeit an dieser Achse kann dort die Gripreserve verringern. Die erste Reaktion kann schneller werden.':'Weniger Wanksteifigkeit an dieser Achse kann ihre Seitenführung verbessern. Die Karosserie kann stärker rollen.',
+   'Nur bei passendem Stabi. Bei früherem Radabheben, Anschlag oder schlechterer Balance zurückbauen.');
+ case 7:case 19:
+  return text('Reifen '+ax+' '+(up?'härter':'weicher'),'Nur bei freier Reifenwahl. '+(up?'Härtere Mischung':'Weichere Mischung')+' an der '+side+' vergleichen.',
+  'Die Mischung kann das Gripverhältnis beider Achsen verschieben. Temperatur, Konstruktion und Einlage bestimmen die tatsächliche Wirkung.',
+  'Bei Einheitsreifen überspringen. Reifenzustand und Verklebung vor dem Test kontrollieren. Keine unerlaubte Reifenbehandlung.');
+ case 5:case 17:
+  return text(base+' '+step,'Eine dokumentierte Geometriestufe '+step+'. Die Fahrhöhe gleich lassen.',
+  up?'Ein höheres Rollzentrum verkürzt meist den Wankhebel und kann den geometrischen Lasttransfer erhöhen.':'Ein tieferes Rollzentrum vergrößert meist den Wankhebel. Es kann den Grip der Achse verbessern, beansprucht aber mehr Federweg.',
+  'Shim-Richtung nach Bauplan bestimmen. Spur, Sturz, Ausfederweg und Fahrhöhe nachmessen. Bei Aufbocken oder Kippneigung abbrechen.');
+ case 8:case 20:
+  return text(base+' '+(up?'härter':'weicher'),'Beide Federn eine Rate '+(up?'härter':'weicher')+'. Anschließend die bisherige Fahrhöhe wiederherstellen.',
+   up?'Höhere Federrate begrenzt das Einfedern, kann aber die Haftung dieser Achse verringern.':'Geringere Federrate erleichtert das Einfedern. Unter Last kann die Achse mehr Grip aufbauen.',
+   'Vorspannung ändert die lineare Federrate nicht. Nur mit ausreichender Wegreserve testen. Bei stärkerem Rollen oder Durchschlagen zurückbauen.');
+ case 9:case 21:
+  return text(base+' '+(up?'härter':'weicher'),'Nur bei Federbewegung. '+(up?'Bei Nachschwingen zäheres':'Bei zu langsamer Rückkehr dünneres')+' Dämpferöl testen, z. B. 400 → '+(up?'425':'375')+' cSt.',
+   'Über die Ölviskosität kannst du die Dämpfung verändern. Die Dämpfung wirkt während der Bewegung und kaum bei ruhendem Aufbau.',
+   'Bei stationärem Rutschen überspringen. Kolben, Feder und Rebound gleich lassen. Das Beispiel betrifft die Dämpfer, nicht das Differenzial.');
+ case 3:case 16:
+  return text('Fahrhöhe '+ax+' '+(up?'erhöhen':'senken'),'An der '+side+' beidseitig 0,2 mm '+step+' testen. Andere Achse unverändert lassen.',
+   'Die Fahrhöhe verändert Schwerpunkt, Chassisneigung und den verfügbaren Weg bis zum Anschlag. Eine einzelne Achse zu verstellen verändert auch die Längsneigung.',
+   'Reglement und Bodenfreiheit beachten. Fahrfertig nach Chassisvorgabe messen. Danach Tweak und Ausfederweg prüfen.');
+ case 4:
+  return text('Nachspur vorn '+(up?'erhöhen':'verringern'),up?'Bei geringer Nachspur die Vorderkanten je Rad 0,25° weiter nach außen stellen.':'Bei vorhandener Nachspur die Vorderkanten je Rad bis 0,25° Richtung parallel stellen.',
+   'Die Spalte „Spur“ wird hier als Betrag der üblichen vorderen Nachspur gelesen. Mehr Nachspur kann das Auto spontaner einlenken lassen, weniger Nachspur beruhigt häufig die Gerade.',
+   'Nur bei neutraler Spur oder Nachspur vorn. Nicht blind nach dem Vorzeichen der Messlehre drehen. Im Zweifel die Stellung der Radkanten prüfen.');
+ case 1:case 15:
+  return text('Negativsturz '+ax+' '+(up?'erhöhen':'verringern'),'Obere Radkanten beidseitig 0,25° weiter '+(up?'nach innen.':'Richtung senkrecht.'),
+   'Gemeint ist der Betrag des negativen Sturzes. '+(up?'Mehr Negativsturz kann beim Abrollen über die Außenschulter helfen.':'Weniger Negativsturz kann die Lauffläche besser nutzen, wenn nur die Innenkante trägt.'),
+   'Das Tragbild muss zur Richtung passen. Bei unklarer Auflage erst Reifenbild unter Last prüfen. Spur anschließend kontrollieren.');
+ case 2:
+  return text('Nachlauf '+(up?'erhöhen':'verringern'),'Vorn beidseitig eine vorgesehene Stufe '+(up?'mehr':'weniger')+' positiven Nachlauf wählen.',
+   'Nachlauf verändert die Rückstellung und den Sturz beim Lenken. Die Wirkung kann am Eingang und beim Beschleunigen unterschiedlich sein.',
+   'Nur nach Chassisvorgabe. Radstand, Sturz und Spur kontrollieren.');
+ case 0:
+  return text('Einfederbegrenzung vorn '+(up?'erhöhen':'verringern'),up?'Vorderen Druckanschlag eine Stufe früher greifen lassen.':'Vorderen Druckanschlag eine Stufe später greifen lassen.',
+   'Der Anschlag begrenzt die Bewegung beim Einfedern. Mehr Begrenzung lässt weniger Einfederweg frei.',
+   'Nur bei einstellbaren Upstops. Nicht mit dem Ausfederweg verwechseln. Keine mechanische Blockade oder Bodenkontakt zulassen.');
+ case 14:
+  return text('Ausfederweg hinten '+(up?'verkürzen':'verlängern'),up?'0,2 mm weniger am Rad testen.':'0,2 mm mehr am Rad testen.',
+   'Der Begrenzer bestimmt, wie weit das Rad aus der Fahrhöhe nach unten folgen kann. Die Zahlenrichtung der Lehre ist bauartabhängig.',
+   'Links und rechts gleich einstellen. Bei frühem Kontaktverlust nicht weiter verkürzen. Bei stärkerer Kippneigung nicht weiter verlängern.');
+ case 10:case 22:
+  return text('Dämpferposition '+ax+' · '+(up?'höher':'tiefer'),'Position '+step+'. Nur mit eindeutig zugeordneter Position im Setupblatt umsetzen.',
+   'Anlenkpunkt und Neigung beeinflussen das Übersetzungsverhältnis zwischen Rad und Dämpfer. Oben und unten versetzen kann unterschiedlich wirken.',
+   'Die Bohrung hängt vom Chassis ab. Ohne Chassiszuordnung auslassen. Fahrhöhe und Federwege nachmessen.');
+ case 13:case 23:
+  return text('Differenzial '+ax+' · '+(up?'mehr':'weniger')+' Sperrwirkung','Beim einstellbaren Kugeldifferenzial eine kleine Stufe '+(up?'stärker':'weniger stark')+' sperren.',
+   'Mehr Sperrung erschwert den Drehzahlausgleich. Das verändert den Schlupf der Räder in der Kurve.',
+   'Nur für Kugeldifferenziale. Keine direkte Vorgabe für Ölviskosität. Bei Spool oder Öldifferenzial überspringen.');
+ case 11:case 12:case 24:
+  return text(base+' '+(up?'entfallen lassen':'verwenden'),'Nur für passende Antriebskonzepte. Die Legende bedeutet hier „'+(up?'nicht benutzen':'verwenden')+'“.',
+   'Freilauf und Starrachse verändern den Drehzahlausgleich oder die Verteilung der Bremskräfte.',
+   'Keine Änderung ohne Freigabe des Chassis- und Klassenreglements. Alternative Antriebskonzepte nicht gleichzeitig umsetzen. Bremswirkung separat prüfen.');
+ case 25:
+  return text('Abrisskante '+(up?'erhöhen':'reduzieren'),'Hintere Spoilerkante nur im erlaubten Bereich eine Stufe '+step+' wählen.',
+   'Die aerodynamische Wirkung steigt mit dem Tempo. Eine größere Kante kann den Abtrieb hinten und den Luftwiderstand erhöhen.',
+   'Bei langsamer Kurve meist nachrangig. Keine Änderung an einer vorgeschriebenen Karosserie oder einem festgelegten Flügel.');
+ }
+}
+// Bei unklarer Farbe zählt nur der Betrag. Die Richtung wird ausdrücklich ausgeblendet.
+const unclear={rollE0:[4,20,21,22],rollE1:[8,9,10,20,21,22],rollM0:[4,20,21,22],rollX1:[4,20,21,22],rollB:[4,20,21,22],slow:[0,15,24],line:[8,10]};
+function sheetItem(row,col,n){
+ const rank=Math.abs(n);
+ if(unclear[row]?.includes(col))return {col,n:null,rank,unknown:true,title:sheetColumns[col]+' '+(col<14?'vorn':'hinten')+' · Richtung offen',
+ how:'Keine gesicherte Änderungsrichtung.',
+ reason:'Der Fahrzustand allein reicht für eine eindeutige Empfehlung nicht aus.',
+ limit:'Diesen Punkt auslassen und die nächste passende Alternative testen.'};
+ return {col,n,rank,...sheetTest(col,n)};
+}
+function sheetPlan(row){
+ const tie=[6,18,5,17,7,19,4,8,20,2,3,16,9,21,0,14,1,15,10,22,25,11,12,13,23,24];
+ return sheet[row].map((n,col)=>n?sheetItem(row,col,n):null).filter(Boolean).sort((a,b)=>a.rank-b.rank||tie.indexOf(a.col)-tie.indexOf(b.col));
+}
+function sheetExtras(id,phase,load){
+ const trigger=load===0?'trail':load===1?'lift':load===4?'power':null;
+ const extras={under:[trigger,'ackMore','bumpsteer',load===4?'limitF':null,load>=2?'rearInLess':null],over:[trigger,'tyreBalance','rearBase','toeR',load===4?'extendF':null],roll:['edge','curb','steer',load>=2?'limitF':null],line:['straight','tweak','bumpsteer'],slow:['slow','direct','ackMore',phase===0?'limitF':'equalTravel']};
+ return (extras[id]||[]).filter(Boolean);
+}
+
+const icons={
+ tune:'M3 7h6m4 0h8M3 17h11m4 0h3M9 4v6h4V4zM14 14v6h4v-6z',
+ home:'M2 19a10 10 0 1 1 20 0H2zm10-5 5-6M6 14H5m7-8v2m6 6h1',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ log:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 11h8m-8 5h6',
+ back:'M20 12H4m7-7-7 7 7 7',right:'M9 6l6 6-6 6', close:'M6 6l12 12M6 18 18 6',
+ search:'M18 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 5 6',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.5',
+ check:'M4 13l5 5L20 6', edit:'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',plus:'M4 12h16M12 4v16',
+ track:'M9 20a7 7 0 0 1 0-14h7a5 5 0 0 1 0 10h-5a2 2 0 0 1 0-4h5'
+};
+const icon=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[n]}"/></svg>`;
+function glyph(i){
+ let path=(d,c='currentColor',w=2.4,extra='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" ${extra}/>`, lime='#56edc8', dark='#e1eef9', a=path('M6 33Q8 5 44 6','#9eb3d6',2,'stroke-dasharray="3 4"');
+ let car=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-6" y="-10" width="12" height="20" rx="4" fill="#56edc8"/><path d="M-4 -5H4L3 -1H-3ZM-3 4H3V6H-3Z" fill="white"/><path d="M-6 9H6" stroke="${dark}" stroke-width="2.6"/></g>`;
+ let g={
+ under:a+path('M6 33Q27 30 39 15m-7 0h7v7')+car(21,27,64),
+ over:a+path('M7 33Q6 10 32 19l9 5m-8 2 8-2-2-8')+car(20,16,115),
+ snap:path('M4 30Q15 34 21 21T42 12M5 23Q12 27 16 17T42 5','#9eb3d6',2,'stroke-dasharray="4 4"')+car(23,16,133)+path('M35 21l-5 7h6l-4 6',dark),
+ roll:path('M3 33h41',dark)+`<g transform="translate(22 20) rotate(-30)"><rect x="-15" y="-4" width="30" height="10" rx="3" fill="#56edc8"/>${path('M-12 -4l5-7H7l5 7M-11 5v4M11 5v4',dark,3)}</g>`+path('M34 4l7 3-1 7'),
+ slow:path('M5 29a19 19 0 1 1 36 0M9 21h3m12-13v4m13 9h2')+path('M24 25l-9-5',dark,3)+'<circle cx="24" cy="25" r="3" fill="#e1eef9"/>',
+ sharp:path('M5 29a19 19 0 1 1 36 0M9 21h3m12-13v4m13 9h2')+path('M24 25l10-11',dark,3)+'<circle cx="24" cy="25" r="3" fill="#e1eef9"/>',
+ speed:path('M4 32Q8 6 42 5M17 33q1-15 25-16')+path('M10 32Q17 10 40 11l-5-3m5 3-4 4',dark,2),
+ drive:car(30,18,90)+path('M4 13h11M9 19h8M4 25h10',dark),
+ brake:path('M8 7Q0 18 8 30M39 7q8 11 0 23M23 12v8m0 4v.5')+'<circle cx="23" cy="18" r="14" stroke="#e1eef9" stroke-width="2.5"/>',
+ bump:car(21,12,65)+path('M3 31Q12 17 20 28T42 24',dark),
+ line:car(24,18,14)+path('M9 3v30M39 3v30','#7891bb',2,'stroke-dasharray="5 5"'),
+ grip:car(29,12,33)+path('M18 17C2 18 29 28 6 32M29 22C15 26 38 31 22 34',dark)
+ };return `<svg viewBox="0 0 47 37" width="46" height="36" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g[i]}</svg>`
+}
+function diagram(k){
+ const [, , , , ,v]=tune[k],blue='#56edc8',ink='#e1eef9',gray='#93a6c1';
+ const path=(d,c=ink,w=2,extra='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+ const wheel=(x,y,r,c=ink)=>`<rect x="${x-6}" y="${y-15}" width="12" height="30" rx="3" transform="rotate(${r} ${x} ${y})" fill="${c}"/>`;
+ const caption=(x,t)=>`<text x="${x}" y="87" fill="${ink}" font-size="11.5" text-anchor="middle" font-weight="650">${t}</text>`;
+ const end=v.endsWith('F')?'Vorderachse':'Hinterachse';
+ const built=v.startsWith('softOil')?['400 cSt','375 cSt',end+' · Beispiel für dünneres Öl']:v.startsWith('rc')?['Bisher',v.startsWith('rcLow')?'Tiefer':'Höher',end+' · Rollzentrum']:
+ v.startsWith('extend')||v.startsWith('limit')?['Bisher',v.startsWith('extend')?'Mehr Weg':'Weniger Weg',end+' · Ausfedern ab Fahrhöhe']:
+ v.startsWith('oil')?['Dünner','Zäher',end+' · Beispiel für 400 cSt Ausgangswert']:null;
+ let [left,right,hint]=built||({
+ barFirm:['Bisher','Härter','Vorderachse · Stabi'],
+ firmR:['Bisherige Rate','Härter','Hinterachse · nur bei Druckanschlag'],
+ lessIn:['Mehr Vorspur','Weniger Vorspur','Hinten · Fahrtrichtung ↑'],
+ rearBase:['Nachspur','Vorspur','Hinten · Fahrtrichtung ↑'],
+ ackPlus:['Wenig Differenz','Mehr Differenz','Linkskurve · Außenwinkel konstant'],
+ ackMinus:['Große Differenz','Weniger Differenz','Linkskurve · Außenwinkel konstant'],
+ level:['Ungleich','Beidseitig gleich','Fahrhöhe auf ebener Platte'],
+ longF:['Ausgangslage','Länger','Vorn · effektive Länge'],shortF:['Ausgangslage','Kürzer','Vorn · effektive Länge'],
+ longR:['Ausgangslage','Länger','Hinten · effektive Länge'],shortR:['Ausgangslage','Kürzer','Hinten · effektive Länge'],
+ edge:['Ohne Kante','Flanke blau','Vorderreifen · außen rechts'],
+ firm:['Bisherige Rate','Härter','Vorderachse · Federrate'],
+ bumpsteer:['Spurabweichung','Näher am Soll','Spur unter Einfederung · Beispiel'],
+ out:['Wenig Nachspur','Mehr Nachspur','Draufsicht · Fahrtrichtung ↑'],
+ parallel:['Nachspur','Richtung parallel','Draufsicht · Fahrtrichtung ↑'],
+ in:['Vorspur','Mehr Vorspur','Draufsicht · Fahrtrichtung ↑'],
+ camF:['Vorher','Oben nach innen','Frontansicht · Vorderachse'],
+ camR:['Vorher','Oben nach innen','Heckansicht · Hinterachse'],
+ low:['Vorher','0,2 mm tiefer','Beide Achsen · Fahrhöhe'],
+ high:['Vorher','0,2 mm höher','Beide Achsen · Fahrhöhe'],
+ travel:['Anschlag','Freier Weg','Nutzbarer Federweg'],
+ damp:k==='light'?['Staut sich auf','Federt zurück','Federweg in einer Wellenfolge']:['Nach der Welle','Zielverlauf','Aufbaubewegung über der Zeit'],
+ curve:['Linear','Sanfter Beginn','Eingabe → · Ausgabe ↑'],
+ direct:['Abgeflacht','Direkter','Eingabe → · Ausgabe ↑'],
+ coast:['Stärker','Schwächer','Bremsmoment bei Neutralgas'],
+ diff:['Großer Unterschied','Weniger Differenz','Raddrehzahlen hinten unter Last']
+ })[v]||[v.startsWith('bar')?'Stärker':'Härter',v.startsWith('bar')?'Dünner':'Weicher',v.endsWith('F')?'Vorderachse':'Hinterachse'];
+ function side(b){
+ let c=b?blue:ink,a=b?15:5;
+ if(v.startsWith('rc')){
+ const y=b?(v.startsWith('rcLow')?53:31):42;
+ return path('M-54 63H54M0 10V63',gray,1.5)+wheel(-45,47,0)+wheel(45,47,0)+path('M-45 63L0 '+y+' 45 63',c,2)+path('M-35 22H35',ink,5)+'<circle cx="0" cy="'+y+'" r="5" fill="'+c+'"/>'
+ }
+ if(v.startsWith('oil')||v.startsWith('softOil')){
+ const amount=v.startsWith('softOil')?(b?375:400):(b?425:375);
+ return path('M-13 12H13M-10 12V20L-20 27V61H20V27L10 20V12',c,3)+'<text x="0" y="45" text-anchor="middle" fill="'+c+'" font-size="15" font-weight="700">'+amount+'</text><text x="0" y="56" text-anchor="middle" fill="'+c+'" font-size="10">cSt</text>';
+ }
+ if(v.startsWith('extend')||v.startsWith('limit')){
+ const y=b?(v.startsWith('extend')?56:33):44;
+ return path('M-46 17H46',gray,2,'stroke-dasharray="4 4"')+wheel(-19,17,0,gray)+wheel(-19,y,0,c)+path('M6 17V'+y+'m-5-5 5 5 5-5M1 22l5-5 5 5',c,3)
+ }
+ if(v==='level')return path('M-61 61H61',gray,2)+wheel(-47,45,0)+wheel(47,45,0)+path(b?'M-39 38H39':'M-39 30L39 46',c,7);
+ if(v==='ackPlus'||v==='ackMinus'){
+ const inner=(v==='ackPlus')===!!b?36:20;
+ return path('M-41 40H41',gray,3)+wheel(-39,40,-inner,c)+wheel(39,40,-15,ink)+path('M5 24Q4 14 -11 14m6-5-6 5 6 5',gray,2)
+ }
+ if(v==='lessIn'||v==='rearBase'){
+ const angle=b?7:v==='lessIn'?16:-11;
+ return path('M-39 39H39',gray,4)+wheel(-40,39,angle,c)+wheel(40,39,-angle,c)+path('M0 56V15M-6 21L0 15 6 21',gray);
+ }
+ if(v.startsWith('short')||v.startsWith('long')){
+ const x=b?(v.startsWith('long')?-49:-5):-27;
+ const pivot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="white" stroke="'+ink+'" stroke-width="2"/>';
+ return path('M-54 21H-1',gray,7)+path('M-45 54H31L29 23M30 38H45',ink,4)+wheel(46,38,-4)+path('M'+x+' 21L29 23',c,5)+pivot(x,21)+pivot(29,23)+pivot(-45,54)+pivot(31,54)
+ }
+ if(v==='edge')return '<rect x="-32" y="12" width="64" height="48" rx="11" fill="'+ink+'"/><rect x="-19" y="20" width="38" height="29" rx="4" fill="white"/>'+path('M-49 61H49',gray,2)+(b?path('M32 40V48Q32 53 29 55',blue,5)+path('M48 30L36 42',blue,2):'');
+ if(v==='firm'||v==='firmR')return path('M0 11V65',gray,5)+path('M-15 16H15L-15 24 15 32 -15 40 15 48 -15 56H15',c,b?5:3);
+ if(v==='bumpsteer')return path('M-42 16V63M42 16V63',gray,2,'stroke-dasharray="3 4"')+wheel(-42,39,b?2:17,c)+wheel(42,39,b?-2:-17,c);
+ if(v==='out'||v==='parallel'||v==='in'||v.startsWith('cam')){
+ let r=v==='out'?-a:v==='parallel'?(b?-3:-15):a;
+ return path('M-39 39H39',gray,4)+wheel(-40,39,r,c)+wheel(40,39,-r,c)+(v.startsWith('cam')?path('M-60 55H60',gray):path('M0 56V15M-6 21L0 15 6 21',gray));
+ }
+ if(v.startsWith('bar'))return wheel(-48,39,0)+wheel(48,39,0)+path('M-45 33H45',gray,5)+path('M-36 25V51H36V25',c,v==='barFirm'?(b?6:3):(b?3:6));
+ if(v.startsWith('spring'))return path('M0 11V65',gray,5)+path('M-15 16H15L-15 24 15 32 -15 40 15 48 -15 56H15',c,b?3:5);
+ if(v==='high'||v==='low')return wheel(-46,45,0)+wheel(46,45,0)+path('M-59 61H59',gray)+path('M-38 '+(40+(b?(v==='low'?10:-10):0))+'h76',c,9);
+ if(v==='damp'&&k==='light')return path('M-56 39H56',gray)+path(b?'M-50 39q6-39 14 0t14 0q6-39 14 0t14 0q6-39 14 0t14 0':'M-50 39q6-34 14-7t14 0q6-34 14-7t14 0q6-34 14-7t14 0',c,2);
+ if(v==='damp')return path('M-56 39H56',gray)+path(b?'M-55 39Q-44 -9 -32 34T0 39H55':'M-55 39Q-44 -9 -32 34T-7 39T17 39T40 39T55 39',c,3);
+ if(v==='curve'||v==='direct')return path('M-46 12V62H46',gray)+path('M-46 62'+((v==='curve')===!!b?'Q15 60 46 12':'L46 12'),c,3);
+ if(v==='travel')return path('M-42 14H42M-42 65H42',gray,4)+wheel(0,b?39:31,0,c)+path(b?'M20 16V62m-5-5 5 5 5-5M15 21l5-5 5 5':'M16 15h15',c,3);
+ if(v==='diff')return path('M-48 61h96',gray)+path('M-20 56V'+(b?22:12)+'M20 56V'+(b?32:44),c,14);
+ return path('M-51 49H51',gray)+path('M-48 36H'+(b?-12:36),c,10);
+ }
+ return `<figure><svg viewBox="0 0 312 96" role="img" aria-label="${hint} – ${left} zu ${right}"><g transform="translate(72)">${side(0)}</g><g transform="translate(240)">${side(1)}</g>${path('M143 39h24m-7-7 7 7-7 7',blue,3)}${caption(72,left)+caption(240,right)}</svg><figcaption>${hint} · schematisch</figcaption></figure>`;
+}
+
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+let persistent=true;
+function read(k,d){try{return JSON.parse(localStorage.getItem('apex1'+k))??d}catch{persistent=false;return d}}
+function save(k,d){try{localStorage.setItem('apex1'+k,JSON.stringify(d));return true}catch{persistent=false;toast('Nur für diese Sitzung gespeichert');return false}}
+let cfg=read('cfg',{name:'4WD Touring',track:'',surface:'Teppich',grip:'Mittel',fb:true,rb:true,room:true}),logs=read('log',[]),i='',p=-1,l=-1,page='home',last=[],draft,query='',delay;
+const titles=Object.fromEntries(issues.map(x=>[x[0],x[1]]));
+function toast(t){clearTimeout(delay);$('#toast').textContent=t;delay=setTimeout(()=>$('#toast').textContent='',2800)}
+const btn=(a,t,c='')=>`<button type="button" class="${c}" data-a="${a}">${t}</button>`;
+const pick=(a,t)=>btn(a,`<span>${t}</span>${icon('right',18)}`,'pick');
+const go=(n,replace=false)=>{if(!replace)last.push([page,scrollY]);page=n;draw()};
+function back(){if(!last.length)return false;const prev=last.pop();page=prev[0];draw(prev[1]);return true}
+function root(n){page=n;last=[];query='';draw()}
+const logo=`<span class="brand"><svg viewBox="0 0 35 26" width="34"><path fill="#56edc8" d="M0 25 14 1h8L8 25zm12 0 12-21 11 21H21l3-6h1l-1-2-5 8z"/></svg>APEX<b>SETUP</b></span>`;
+const context=()=>phases[p]+' · '+loads[l],profile=()=>esc(cfg.surface)+' · Grip '+esc(cfg.grip.toLowerCase());
+function home(){return `<button class="hero" data-a="profile">${$('#car').innerHTML}<span class="tag">RC / Streckenprofil</span><strong>${esc(cfg.name)}</strong><span class="inline">${profile()} ${icon('edit',14)}</span></button>
+<h1 class="intro">Wie fährt dein Auto?</h1><div class="grid">${issues.map(([k,t,d])=>btn('issue:'+k,`<span class="row">${glyph(k)}${icon('right',19)}</span><strong>${t}</strong><small>${d}</small>`,'tile')).join('')}</div>${btn('info',icon('info',17)+' So bewertet der Coach deine Angaben','cta alt')}`}
+function road(){
+let line=['M16 74H68Q89 74 105 48','M105 48Q137 -3 190 26','M190 26Q203 34 218 52T278 74H304'];
+if(p===3)line=['M17 72H59Q86 72 109 40','M109 40T168 37T225 39','M225 39Q242 12 273 12H304'];
+if(p===4)line=['M16 44H110','M110 44H200','M200 44H304'];
+const track=line.map((d,j)=>`<path d="${d}" stroke="${j===p||p>=3?'#56edc8':'#8196b8'}" stroke-width="4" ${j===p||p>=3?'':'stroke-dasharray="6 7"'}/>`).join('');
+return `<div class="road"><svg viewBox="0 0 320 90" aria-label="Fahrtrichtung von links nach rechts" fill="none" stroke-linecap="round"><path d="${line.join(' ')}" stroke="#e1eef9" stroke-width="23"/>${track}<path d="M0 -6L8 0 0 6" transform="translate(298 ${p===3?12:p===4?44:74})" stroke="white" stroke-width="3"/></svg></div>`}
+const choose=(arr,a,x,ids)=>'<div class="choices">'+arr.map((t,j)=>!ids||ids.includes(j)?btn(a+':'+j,t,'choice'+(j===x?' on':'')):'').join('')+'</div>';
+function phaseIds(){return i==='line'?[4]:i==='drive'?[1,2,4]:['brake','bump','drive','grip'].includes(i)?[0,1,2,3,4]:[0,1,2,3]}
+function state(){
+ return `<div class="tag">Fahrzustand</div><h1>${titles[i]}</h1>${phaseIds().length>1?road():''}<h2 class="sect">Wo tritt es auf?</h2>${choose(phases,'phase',p,phaseIds())}
+ <h2 class="sect">Gas oder Bremse?</h2>${choose(loads,'load',l,i==='brake'?[0]:i==='drive'?[3,4]:null)}
+ <p class="small" style="margin-top:10px">Lupfen und Rollen zählen als ohne Last. Teillast und Beschleunigen zählen als unter Last.</p>
+ ${p>=0&&l>=0?btn('show','Vorschläge anzeigen','cta'):''}`
+}
+function expanded(k){
+ const [,how,why,test,risk,v]=tune[k]||checks[k];
+ return `<div class="expanded"><p>${how}</p>${v?diagram(k):''}<h3>Physik dahinter</h3><p>${why}</p><h3>Erfolgskontrolle</h3><p>${test}</p>${risk?'<div class="note warn">'+risk+'</div>':''}${btn('add:'+k,icon('plus',18)+' Test ins Logbuch','cta alt')}</div>`
+}
+function card(k){
+ return `<section class="box result"><span class="tag">${tune[k][6]}</span><h2>${tune[k][0]}</h2>${expanded(k)}</section>`
+}
+function quick(k,j){
+ const axis=k==='axisF'||k==='axisR',side=k.slice(-1),front=side==='F';
+ const title=axis?'Oberer Querlenker '+(front?'vorn':'hinten'):(tune[k]||checks[k])[0];
+ const direction=axis?[
+ ['long'+side,'Länger','wenn das Außenrad unter Last zu stark innen trägt.'],
+ ['short'+side,'Kürzer','wenn es über die Außenschulter abrollt.']
+ ]:[];
+ if(p===3)direction.reverse();
+ const text=axis?'<span class="aim">'+(front?'Wenn die Front schiebt':'Wenn das Heck rutscht')+'</span>'+direction.map(([id,label,when])=>'<span><strong>'+label+'</strong>, '+when+'</span>').join(''):'<span>'+situational(k,i,p,l)+'</span>';
+ const detail=axis?direction.map(([id,label])=>'<div class="branch"><h3>'+label+' · '+(front?'Vorderachse':'Hinterachse')+'</h3>'+expanded(id)+'</div>').join(''):expanded(k);
+ return '<details class="quick"><summary><span class="rank">'+(j+1)+'</span><span class="advice"><b>'+title+'</b>'+text+'</span>'+icon('right',17)+'</summary>'+detail+'</details>'
+}
+function unavailable(t){
+ if(t.n<0&&((t.col===6&&!cfg.fb)||(t.col===18&&!cfg.rb)))return 'Weicherer Stabi laut Profil nicht verfügbar.';
+ if(!cfg.room&&t.n<0&&[3,5,6,8,16,17,18,20].includes(t.col))return 'Erst Federwegreserve und Bodenfreiheit prüfen.';
+ return '';
+}
+function rearExitCard(rank){
+ const branch=(more,label,when,why)=>'<div class="branch"><h3>'+label+'</h3><p>'+when+'</p>'+diagram(more?'extendR':'limitR')+'<p>'+why+'</p>'+btn('sheetLog:'+(more?'moreR':'lessR'),icon('plus',18)+' '+(more?'Mehr':'Weniger')+' Weg ins Logbuch','cta alt')+'</div>';
+ return '<details data-column="14" class="quick sheetCard"><summary><span class="rank unclear">'+rank+'</span><span class="advice"><b>Ausfederweg hinten</b><span>Mehr bei frühem Anschlag · weniger bei zu viel Rotation auf glatter Strecke</span></span>'+icon('right',16)+'</summary><div class="expanded"><p>Jeweils links und rechts am Rad ab Fahrhöhe messen. Nur eine Richtung testen.</p>'+
+ branch(true,'Mehr Weg · +0,2 mm','Das innere Hinterrad hebt am Ausfederanschlag ab oder das Heck versetzt auf Wellen, weil das Rad einer Senke nicht folgen kann.','Mehr Weg lässt das Rad weiter nach unten folgen. Bleibt der Anschlag frei, bringt eine weitere Öffnung dort keinen Vorteil.')+
+ branch(false,'Weniger Weg · −0,2 mm','Auf glatter Strecke dreht das Auto unter Gas zu stark ein. Das innere Hinterrad bleibt belastet.','Eine frühere Begrenzung kann die Rotation beruhigen. Hebt das Rad früher ab oder rutscht das Heck stärker, zurückstellen.')+
+ '<div class="note warn">Bei gleichmäßigem Rutschen zuerst den hinteren Stabi eine Stufe weicher testen, sofern genügend Federweg bleibt.</div></div></details>'
+}
+function tableCard(t,compact=false){
+ if(t.col===14&&matchSheet(i,p,l)==='overX1')return rearExitCard(t.rank);
+ const {col,n,title,rank,how,reason,limit,linkedKey}=t;
+ const badge=col<14?'VA':'HA';
+ const sign=t.unknown?'?':[11,12,24].includes(col)?(n>0?'aus':'an'):(n>0?'↑':'↓');
+ const blocked=unavailable(t);
+ const summary=blocked||how;
+ const caption=sheetColumns[col]+' · '+(col<14?'Vorderachse':'Hinterachse');
+ const figure=linkedKey&&tune[linkedKey]?.[5]?diagram(linkedKey):'';
+ return `<details data-column="${col}" class="quick sheetCard ${compact?'compact':''} ${blocked?'unavailable':''}">
+ <summary><span class="rank ${t.unknown?'unclear':n>0?'pink':'grey'}" aria-label="Priorität ${rank}">${rank}</span><span class="advice"><b>${title}</b><span>${summary}</span></span>${icon('right',16)}</summary>
+ <div class="expanded"><span class="tag">${badge} · ${sheetColumns[col]} ${sign} · Prio ${rank}</span>
+ ${blocked?'<div class="note warn">'+blocked+'</div>':''}${compact||blocked?'<p>'+how+'</p>':''}${figure}
+ <h3>Wirkung</h3><p>${reason}</p><div class="note warn">${limit}</div>
+ 
+  ${t.unknown?'':btn('sheetLog:'+col,icon('plus',18)+' Test ins Logbuch','cta alt')}</div></details>`
+}
+function tableResult(row){
+ const all=sheetPlan(row),first=all[0].rank;
+ const groups=[...new Set(all.map(t=>t.rank))];
+ const main=all.filter(t=>t.rank===first);
+ const extras=sheetExtras(i,p,l);
+ const head=main.map(t=>tableCard(t,main.length>3&&!unavailable(t))).join('');
+ const later=groups.slice(1).map(group=>{
+ const items=all.filter(t=>t.rank===group);
+ return `<details class="more bands" data-priority="${group}"><summary>Priorität ${group} <span class="pill">${items.length}</span><span class="bandHint">${items.slice(0,2).map(t=>(row==='overX1'&&t.col===14?'Ausfederweg ±0,2 mm':sheetColumns[t.col])+' '+(t.col<14?'vorn':'hinten')).join(' · ')}${items.length>2?' …':''}</span></summary>${items.map(t=>tableCard(t,true)).join('')}</details>`
+ }).join('');
+ const tips=extras.length?'<details class="more supplements"><summary>Ergänzende Tests · '+(i==='roll'?'Klebekante & Linie':'Feinabstimmung')+'</summary>'+extras.map((k,j)=>quick(k,j)).join('')+'</details>':'';
+ const skip=main.every(unavailable)?'<div class="note warn">Die erste Gruppe ist laut Profil eingeschränkt. Prüfe die nächste passende Priorität.</div>':'';
+ return `<div class="row"><span class="tag">${i==='line'||i==='slow'?'Fahrverhalten':context()}</span>${btn('back','Ändern','pill')}</div><h1>${titles[i]}</h1>
+ <div class="sheetHead"><span>APEX</span> ${rowTitle(row)}</div>
+ <p class="small">Gleiche Zahl = gleiche Priorität. Pro Lauf eine Änderung.</p>
+ <div class="ranking fromSheet">${head}</div>${skip}
+ <div class="sheetKey"><span><i class="pink"></i>Erhöhen / härter</span><span><i class="grey"></i>Reduzieren / weicher</span></div>
+ ${i==='roll'?tips+later:later+tips}
+ ${btn('root:home','Neue Diagnose','cta')}<p class="small">Nur passende, erlaubte Teile testen. Rosa bedeutet bei Starrachse und Freilauf „nicht verwenden“, Grau „verwenden“.</p>`
+}
+
+function result(){
+ const row=matchSheet(i,p,l);if(row)return tableResult(row);
+ const ranked=priorities(i,p,l,cfg);
+ const more=ranked.slice(3);
+ const extra=more.length?'<details class="more"><summary>Weitere passende Tests <span class="pill">'+more.length+'</span></summary>'+more.map((k,j)=>quick(k,j+3)).join('')+'</details>':'';
+ const tip=i==='over'?((p===1||p===2)&&(l===2||l===3)?'Heck rutscht bei ruhigem Aufbau? Dämpferöl unverändert lassen. Zuerst die Balance prüfen.':'Bei Lastwechseln einen Tipp einzeln testen. Mehr Dämpfung hinten ist kein allgemeines Mittel gegen Übersteuern.'):i==='snap'?'Hinten am Anschlag? Einfedern und Ausfedern getrennt prüfen.':i==='speed'?'Eine Achse, beide Seiten, eine Position. Standsturz beibehalten.':i==='roll'?'Nur auf freier Linie testen. Bei Curb-Kontakt zuerst die Linie ändern.':i==='bump'?'Nachschwingen und fehlendes Ausfedern brauchen entgegengesetzte Änderungen.':'Ersten passenden Tipp einzeln testen. Bei Verschlechterung zurückbauen.';
+ return `<div class="row"><span class="tag">${context()}</span>${btn('back','Ändern','pill')}</div><h1>${titles[i]}</h1>
+ <div class="sheetHead"><span>APEX</span>Empfohlene Reihenfolge</div><p class="small">${tip}</p><div class="ranking">${ranked.slice(0,3).map(quick).join('')}${extra}</div>
+ ${btn('root:home','Neue Diagnose','cta')}
+ <p class="small">${profile()} · Tipp öffnen für Grafik und Testlog.</p>`
+}
+
+function guideList(){
+ let found=Object.keys(tune).filter(k=>(tune[k].join(' ')+' '+k).toLowerCase().includes(query.toLowerCase().trim()));
+ return found.map(k=>pick('topic:'+k,'<small>'+tune[k][6]+'</small><br>'+tune[k][0])).join('')||'<p>Keine passende Einstellung gefunden.</p>'
+}
+function guide(){return `<span class="tag">4WD Touring</span><h1>Setup-Guide</h1><input class="input" type="search" id="search" aria-label="Einstellung suchen" placeholder="Suche nach Sturz, Stabi, Vorspur …" value="${esc(query)}"><details><summary>Fahrwerksgeometrie verstehen</summary><p><b>Ausfederweg</b> ist der zusätzliche Weg vom fahrfertigen Stand bis zum Ausfederanschlag. Mehr realer Weg kann je nach Lehre eine kleinere Zahl bedeuten. Nach jeder Höhenänderung kontrollieren.</p><p><b>Feder und Öl</b> wirken unterschiedlich. Die Feder trägt bei bleibender Einfederung. Das Öl dämpft die Bewegung. Bei dauerhaft zu tief stehendem Auto ist dickeres Öl allein keine Lösung.</p><p><b>Spur</b> wird von oben betrachtet. Vorspur bedeutet vorn enger zusammen, Nachspur vorn weiter auseinander. Alle Spurwinkel hier gelten je Rad.</p><p><b>Ackermann</b> beschreibt den Unterschied zwischen innerem und äußerem Lenkwinkel. Mehr Differenz hilft geometrisch in engen Radien, kann unter Last Schlupf erzeugen. Bei gleichem Außenwinkel innen nachmessen.</p><p><b>Bump Steer</b> ist eine Spuränderung beim Einfedern. Servo fixieren und Spur auf Fahrhöhe sowie 2 mm darüber und darunter vergleichen. Shims nur nach Messung ändern.</p><p><b>Rollzentrum</b> beeinflusst den geometrischen Anteil der Radlastverlagerung und den Wankhebel. Eine andere Anlenkung verändert oft auch den Sturzverlauf. Die Richtung der Shims hängt vom Chassis ab.</p><p><b>Camber Gain</b> ist die Sturzänderung im Federweg. Pro Millimeter Einfederung messen und zusammen mit dem Wankwinkel bewerten.</p></details><div id="list">${guideList()}</div>`}
+function profileForm(){
+ return `<h1>Streckenprofil</h1><form id="profile" class="box"><label>Chassis<input class="input" name="name" maxlength="28" required value="${esc(cfg.name)}"></label><label>Strecke<input class="input" name="track" maxlength="55" placeholder="z. B. Neubrandenburg" value="${esc(cfg.track)}"></label>
+ ${[['Belag','surface',['Teppich','Asphalt']],['Grip','grip',['Niedrig','Mittel','Hoch']]].map(([t,id,opt])=>'<label>'+t+'<select class="input" name="'+id+'">'+opt.map(x=>'<option '+(x===cfg[id]?'selected':'')+'>'+x+'</option>').join('')+'</select></label>').join('')}
+ <h2 class="sect">Für die Wankbalance</h2>${[['fb','Weicherer Stabi vorn verfügbar'],['rb','Weicherer Stabi hinten verfügbar'],['room','Federwegreserve ohne Kippneigung']].map(([n,t])=>'<label><input type="checkbox" name="'+n+'" '+(cfg[n]?'checked':'')+'>'+t+'</label>').join('')}
+ <p class="small">Nicht verfügbare weichere Stabis und fehlende Federwegreserve werden markiert. Im APEX-Modus berücksichtigt die Auswahl die verfügbaren Teile.</p><button class="cta">Profil speichern</button></form>${pick('info','So arbeitet der Coach')}`
+}
+function logDelta(r){let a=Number((r.after||'').replace(',','.')),b=Number((r.before||'').replace(',','.'));return a>0&&b>0?' · '+(a>b?'+':'')+(a-b).toFixed(3).replace('.',',')+' s':''}
+function logbook(){return `<span class="tag">Vergleich auf der Strecke</span><h1>Testlog</h1>${logs.length?logs.map((r,j)=>pick('record:'+j,`<small>${esc(r.date)} · ${esc(r.rating)}${logDelta(r)}</small><br><b>${esc(r.title)}</b><br><small class="record">${esc(r.name)} · ${esc(r.where)}<br>${esc(r.note)}</small>`)).join(''):'<div class="box empty">'+icon('log',42)+'<h2>Noch keine Tests</h2><p>Tippe auf einen Vorschlag und dann auf „Test ins Logbuch“. Dort kannst du die Änderung und deine Rundenzeiten vergleichen.</p></div>'}${btn('root:home','Diagnose starten','cta')}<p class="small">Auf diesem Gerät gespeichert. Browser und Android-App führen getrennte Logbücher.</p>`}
+function edit(){
+ const r=draft;
+ return `<h1>Test protokollieren</h1><form id="record" class="box"><h2>${esc(r.title)}</h2><p>${esc(r.name+' · '+r.where)}</p><p>${esc(r.situation.replace(/ · [A-Z]{4} · Priorität /g,' · Priorität '))}</p><label>Änderung / Notiz<textarea class="input" maxlength="450" name="note" placeholder="z. B. Stabi 1,3 → 1,2 mm">${esc(r.note)}</textarea></label><div class="grid" style="grid-template-columns:1fr 1fr">${['before','after'].map((id,j)=>`<label>${j?'Danach':'Vorher'} in s<input inputmode="decimal" class="input" name="${id}" pattern="[0-9]+([.,][0-9]+)?" maxlength="9" value="${esc(r[id])}"></label>`).join('')}</div><div id="delta" class="tag"></div><label>Fahrgefühl<select class="input" name="rating">${['Offen','Besser','Gleich','Schlechter'].map(t=>'<option '+(r.rating===t?'selected':'')+'>'+t+'</option>').join('')}</select></label><button class="cta">Test speichern</button>${r.j>=0?btn('delete','Test löschen','danger'):''}</form>`
+}
+function delta(){let f=$('#record');let [b,a]=['before','after'].map(id=>Number(f.elements[id].value.replace(',','.')));$('#delta').textContent=b>0&&a>0?(a-b>0?'+':'')+(a-b).toFixed(3).replace('.',',')+' s':''}
+
+function info(){return `<span class="tag">Apex Setup · 1.6</span><h1>So arbeitet der Coach</h1><div class="box"><h3>Drei Schritte bis zum Test</h3><p>Symptom, Kurvenbereich und Last wählen. Gleiche Zahlen zeigen gleichwertige Alternativen. Teste eine Änderung pro Lauf. Die übrigen Prioritäten kannst du aufklappen.</p><p>Bei Defekt, Schleifen oder Aufsetzen zuerst die Ursache beheben. Nur einen Parameter pro Lauf ändern. Vergleiche je drei saubere Runden bei gleichen Bedingungen und kontrolliere zusätzlich den betroffenen Sektor.</p></div>
+<div class="box"><h3>Physikalisches Modell</h3><p>Querbeschleunigung a = v² / r. Im vereinfachten stationären Modell beträgt die insgesamt von innen nach außen verlagerte Radlast etwa m · a · h / t, mit Masse m, Schwerpunkthöhe h und gleicher Spurweite t. Die Stabis beeinflussen vor allem die Verteilung zwischen den Achsen.</p><p>Reale Reifen reagieren unterschiedlich auf Last. Geometrie, Dämpfung, Chassisflex und Reifen können die Tendenz ändern. Alle Schritte sind kleine Testwerte. Herstellerbereiche, Freigängigkeit und Reglement beachten.</p></div>
+`}
+let topic='';
+function draw(y=0){
+ $('header').innerHTML=last.length?`<div class="top">${btn('back',icon('back'),'round')}${logo}</div>${btn('root:home',icon('close'),'round')}`:logo+btn('profile',icon('tune'),'round');
+ document.querySelectorAll('header button').forEach(b=>b.setAttribute('aria-label',({'root:home':'Zur Startseite',back:'Zurück',profile:'Streckenprofil'})[b.dataset.a]));
+ let fn={home,state,result,profile:profileForm,guide,topic:()=>card(topic),logs:logbook,edit,info}[page];
+ $('main').innerHTML=(persistent?'':'<p class="note warn">Speicher nicht verfügbar. Änderungen bleiben nur in dieser Sitzung.</p>')+(page==='home'?fn():'<div class="inner">'+fn()+'</div>');
+ let active=['guide','topic'].includes(page)?'guide':['logs','edit'].includes(page)?'logs':'home';
+ $('nav').innerHTML='<div>'+[['home','home','Diagnose'],['guide','book','Setup-Guide'],['logs','log','Testlog']].map(([n,g,t])=>btn('root:'+n,icon(g,23)+t,n===active?'active':'')).join('')+'</div>';
+ if(page==='edit')delta();
+ window.scrollTo(0,y);
+}
+function action(a){
+ const [op,n]=a.split(':');
+ if(op==='root')return root(n);
+ if(op==='back')return back();
+ if(op==='issue'){i=n;p=i==='line'?4:-1;l=i==='brake'?0:-1;return go('state')}
+ if(op==='phase'||op==='load'){
+ if(op==='phase')p=+n;else l=+n;
+ if(p>=0&&l>=0)return go('result');
+ draw(scrollY);return}
+ if(op==='show')return go('result');
+ if(op==='topic'){topic=n;return go('topic')}
+ if(op==='sheetLog'){
+ const row=matchSheet(i,p,l),t=sheetPlan(row).find(t=>t.col===(['moreR','lessR'].includes(n)?14:+n));
+ if(row==='overX1'&&t?.col===14)t.title='Ausfederweg hinten '+(n==='moreR'?'verlängern (+0,2 mm)':'verkürzen (−0,2 mm)');
+ if(!t||t.unknown)return;draft={j:-1,date:new Date().toLocaleDateString('de-DE'),title:t.title,name:cfg.name,where:[cfg.track,cfg.surface,cfg.grip].filter(Boolean).join(' · '),situation:[titles[i],context(),'Priorität '+t.rank].join(' · '),rating:'Offen'};return go('edit')}
+ if(op==='add'){const key=n;draft={j:-1,date:new Date().toLocaleDateString('de-DE'),title:(tune[key]||checks[key])[0],name:cfg.name,where:[cfg.track,cfg.surface,cfg.grip].filter(Boolean).join(' · '),situation:page==='topic'?'Setup-Guide':[titles[i],context()].join(' · '),rating:'Offen'};return go('edit')}
+ if(op==='record'){draft={...logs[+n],j:+n};return go('edit')}
+ if(op==='delete'){if(!$('#confirm'))$('#record').insertAdjacentHTML('beforeend','<div id="confirm">'+btn('confirmed','Endgültig löschen','cta')+'</div>');return}
+ if(op==='confirmed'){logs.splice(draft.j,1);save('log',logs);return root('logs')}
+ if(['profile','info'].includes(op))go(op)
+}
+document.addEventListener('click',ev=>{let b=ev.target.closest('[data-a]');if(b)action(b.dataset.a)});
+document.addEventListener('input',ev=>{if(ev.target.id==='search'){query=ev.target.value;$('#list').innerHTML=guideList()}if(page==='edit')delta()});
+document.addEventListener('submit',ev=>{
+ ev.preventDefault();let data={};new FormData(ev.target).forEach((v,k)=>data[k]=v);
+ if(ev.target.id==='profile'){cfg={...data,name:data.name.trim()||'4WD Touring',fb:!!data.fb,rb:!!data.rb,room:!!data.room};save('cfg',cfg);back()}
+ if(ev.target.id==='record'){let r={...draft,...data};delete r.j;if(draft.j===-1)logs.unshift(r);else logs[draft.j]=r;let ok=save('log',logs);root('logs');if(ok)toast('Test gespeichert')}
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')back()});
+window.apexBack=()=>back();draw();
+
+
+</script></body></html>
+
+
