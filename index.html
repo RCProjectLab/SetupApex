@@ -194,6 +194,13 @@ function option(id,title,short,how,why,test,risk,graphic,category){
  brief[id]=short;
  tune[id]=[title,how,why,test,risk,graphic,category];
 }
+option('frontLock','Vorderes Diff weniger sperren',
+ 'TT-01 oder M-Chassis mit Frontantrieb oder Allrad? Zieht das Auto beim Gasgeben aus engen Kurven plötzlich zur Seite, prüfe die Sperre vorn.',
+ 'Nur bei stark gesperrtem Vorderdiff und angetriebener Vorderachse. Teste eine Stufe weniger Sperrwirkung. Beim TT-01 mit zähem Sperrfett die Serienfüllung nach Bauanleitung wiederherstellen. Bei einem abgedichteten Öldiff eine Viskositätsstufe dünner testen. Einen starren Durchtrieb zum Vergleich gegen ein passendes Differenzial tauschen. Nur eine Variante wählen.',
+ 'In engen Kurven muss das äußere Vorderrad pro Sekunde mehr Strecke zurücklegen als das innere. Eine starke Sperre erschwert den Drehzahlausgleich. Ein Reifen kann dadurch rutschen. Ändert sich beim Gasgeben die Haftung abrupt, können links und rechts unterschiedliche Antriebskräfte entstehen. Sie drehen das Auto plötzlich um die Hochachse. Das fühlt sich wie Snap Oversteer an, auch wenn die Front zuerst zieht.',
+ 'Mit gleicher Linie und gleichem Gasaufbau eine enge Links- und Rechtskurve vergleichen. Bleibt das Auto beim Öffnen der Lenkung ruhiger, spricht das für die Sperre als Mitursache. Dreht das Innenrad stark durch oder fehlt Vortrieb, einen Schritt zurück.',
+ 'Zieht das Auto auch geradeaus oder nach Links- und Rechtskurven immer zur selben Seite? Zuerst Reifenumfang, Freigängigkeit der Antriebswellen bei Lenkeinschlag, Lenkspiel und Tweak prüfen. Bei reinem Heckantrieb entfällt dieser Test.',
+ null,'Antrieb · Vorderachse');
 option('rearInLess','Vorspur hinten verringern',
  'Nur wenn das Heck sehr stabil ist und das Auto unter Zug weit läuft. Je Rad 0,25° weniger Vorspur.',
  'Beide Hinterräder mit der Vorderkante etwas nach außen stellen, beispielsweise von 2,5° auf 2,25° Vorspur je Rad. Innerhalb der Herstellervorgabe bleiben. Keine Nachspur hinten einstellen.',
@@ -330,7 +337,8 @@ function priorities(i,p,l,cfg){
   plan.push('tyreBalance',rear,'springR',dynamic?'softOilR':null,'rearBase',!off?'rcLowR':null,!turn?'camR':null,power?'extendF':null,'heightBase');
   break;
  case 'snap':
-  plan=[lead,'tyreBalance','snapBottom','snap','rearBase','toeR',off?'rearTravelBrake':'extendR',dynamic?'softOilR':null,'bumpsteer',change?'steer':null,'heightBase'];
+  plan=exit&&l>=3?['frontLock','tyreBalance','snapBottom',lead]:[lead,'tyreBalance','snapBottom'];
+  plan.push('snap','rearBase','toeR',off?'rearTravelBrake':'extendR',dynamic?'softOilR':null,'bumpsteer',change?'steer':null,'heightBase');
   break;
  case 'slow':
   plan=['slow',turn?'toeF':'ackMore','responseFirm','direct',turn?'ackMore':'toeF',turn?'limitF':'equalTravel',ride,'bumpsteer'];break;
@@ -747,7 +755,7 @@ function result(){
  const ranked=priorities(i,p,l,cfg);
  const more=ranked.slice(3);
  const extra=more.length?'<details class="more"><summary>Weitere passende Tests <span class="pill">'+more.length+'</span></summary>'+more.map((k,j)=>quick(k,j+3)).join('')+'</details>':'';
- const tip=i==='over'?((p===1||p===2)&&(l===2||l===3)?'Heck rutscht bei ruhigem Aufbau? Dämpferöl unverändert lassen. Zuerst die Balance prüfen.':'Bei Lastwechseln einen Tipp einzeln testen. Mehr Dämpfung hinten ist kein allgemeines Mittel gegen Übersteuern.'):i==='snap'?'Hinten am Anschlag? Einfedern und Ausfedern getrennt prüfen.':i==='speed'?'Eine Achse, beide Seiten, eine Position. Standsturz beibehalten.':i==='roll'?'Nur auf freier Linie testen. Bei Curb-Kontakt zuerst die Linie ändern.':i==='bump'?'Nachschwingen und fehlendes Ausfedern brauchen entgegengesetzte Änderungen.':'Ersten passenden Tipp einzeln testen. Bei Verschlechterung zurückbauen.';
+ const tip=i==='over'?((p===1||p===2)&&(l===2||l===3)?'Heck rutscht bei ruhigem Aufbau? Dämpferöl unverändert lassen. Zuerst die Balance prüfen.':'Bei Lastwechseln einen Tipp einzeln testen. Mehr Dämpfung hinten ist kein allgemeines Mittel gegen Übersteuern.'):i==='snap'&&p===2&&l>=3?'Zieht die Front beim Gasgeben plötzlich zur Seite? Dann zuerst die Sperre prüfen. Rutscht das Heck zuerst, mit den Hinterreifen beginnen.':i==='snap'?'Hinten am Anschlag? Einfedern und Ausfedern getrennt prüfen.':i==='speed'?'Eine Achse, beide Seiten, eine Position. Standsturz beibehalten.':i==='roll'?'Nur auf freier Linie testen. Bei Curb-Kontakt zuerst die Linie ändern.':i==='bump'?'Nachschwingen und fehlendes Ausfedern brauchen entgegengesetzte Änderungen.':'Ersten passenden Tipp einzeln testen. Bei Verschlechterung zurückbauen.';
  return `<div class="row"><span class="tag">${context()}</span>${btn('back','Ändern','pill')}</div><h1>${titles[i]}</h1>
  <div class="sheetHead"><span>APEX</span>Empfohlene Reihenfolge</div><p class="small">${tip}</p><div class="ranking">${ranked.slice(0,3).map(quick).join('')}${extra}</div>
  ${btn('root:home','Neue Diagnose','cta')}
@@ -773,7 +781,7 @@ function edit(){
 }
 function delta(){let f=$('#record');let [b,a]=['before','after'].map(id=>Number(f.elements[id].value.replace(',','.')));$('#delta').textContent=b>0&&a>0?(a-b>0?'+':'')+(a-b).toFixed(3).replace('.',',')+' s':''}
 
-function info(){return `<span class="tag">Apex Setup · 1.6</span><h1>So arbeitet der Coach</h1><div class="box"><h3>Drei Schritte bis zum Test</h3><p>Symptom, Kurvenbereich und Last wählen. Gleiche Zahlen zeigen gleichwertige Alternativen. Teste eine Änderung pro Lauf. Die übrigen Prioritäten kannst du aufklappen.</p><p>Bei Defekt, Schleifen oder Aufsetzen zuerst die Ursache beheben. Nur einen Parameter pro Lauf ändern. Vergleiche je drei saubere Runden bei gleichen Bedingungen und kontrolliere zusätzlich den betroffenen Sektor.</p></div>
+function info(){return `<span class="tag">Apex Setup · 1.7</span><h1>So arbeitet der Coach</h1><div class="box"><h3>Drei Schritte bis zum Test</h3><p>Symptom, Kurvenbereich und Last wählen. Gleiche Zahlen zeigen gleichwertige Alternativen. Teste eine Änderung pro Lauf. Die übrigen Prioritäten kannst du aufklappen.</p><p>Bei Defekt, Schleifen oder Aufsetzen zuerst die Ursache beheben. Nur einen Parameter pro Lauf ändern. Vergleiche je drei saubere Runden bei gleichen Bedingungen und kontrolliere zusätzlich den betroffenen Sektor.</p></div>
 <div class="box"><h3>Physikalisches Modell</h3><p>Querbeschleunigung a = v² / r. Im vereinfachten stationären Modell beträgt die insgesamt von innen nach außen verlagerte Radlast etwa m · a · h / t, mit Masse m, Schwerpunkthöhe h und gleicher Spurweite t. Die Stabis beeinflussen vor allem die Verteilung zwischen den Achsen.</p><p>Reale Reifen reagieren unterschiedlich auf Last. Geometrie, Dämpfung, Chassisflex und Reifen können die Tendenz ändern. Alle Schritte sind kleine Testwerte. Herstellerbereiche, Freigängigkeit und Reglement beachten.</p></div>
 `}
 let topic='';
